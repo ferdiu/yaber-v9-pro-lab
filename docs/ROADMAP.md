@@ -1,0 +1,93 @@
+# Roadmap
+
+Guiding rule: **nothing is written to the device until the user explicitly
+allows it** — and even then only with a tested recovery path. Every phase
+below except the last ones is achievable read-only.
+
+## Phase 0 — first contact (DONE 2026-12-05)
+
+- [x] Find open network services; identify ADB on TCP/5555.
+- [x] Confirm shell access and the vendor `su 0` root path (not an exploit,
+      stock `userdebug` firmware; SELinux permissive).
+- [x] Establish device identity: HiSilicon `hi3751`/`bigfish`, Android 9,
+      product ID `NL5H00X`, 4× Cortex-A53 (32-bit userspace), 1 GiB RAM.
+- [x] Map storage: 3.64 GiB eMMC user area, 25 by-name partitions, two 4 MiB
+      hardware boot areas (`force_ro`).
+- [x] Record the kernel command line and its clues (`console=ttyAMA0,115200`,
+      `skip_initramfs`, `blkdevparts`).
+
+## Phase 1 — hardware support inventory (DONE 2026-12-05)
+
+- [x] Capture the running device tree (`/sys/firmware/fdt`), decompile, archive.
+- [x] Inventory loadable modules and firmware: only AIC8800 Wi-Fi + Tuxera
+      NTFS are modules; Wi-Fi is AIC8800 with firmware in `/vendor/firmware`.
+- [x] Establish that the projector-critical drivers (`hi_fb`, `hi_pq`,
+      `hi_tde`, `hi_demux`, `hi_mmz`, `hi_gpio_i2c`, `hi_ir`, `mali`, `snd`)
+      are **built into the kernel** — no `.ko` to carry over, so a custom
+      Linux needs the HiSilicon BSP source or ports of these.
+- [x] Note `/proc/config.gz` is not exposed.
+
+## Phase 2 — boot chain + verified backup (DONE 2026-12-05)
+
+- [x] Back up boot-chain partitions and both eMMC boot areas; verify every
+      SHA-256 against on-device hashes.
+- [x] Identify the bootloader: **U-Boot 2019.07** in the `fastboot` partition,
+      serial-console environment (`bootdelay=0`, `stdin=serial`).
+- [x] Identify image formats: `boot`/`recovery` = standard Android bootimg,
+      kernel-only (matches `skip_initramfs`); boot kernel decompresses to the
+      exact running `4.9.127_s5` build.
+- [x] Establish the FDT is supplied by the bootloader (not a blob in any
+      partition); the sysfs capture is authoritative.
+- [x] Complete the backup to **all** 25 partitions + boot areas, verified.
+- [ ] Store a second copy of the backup set off-machine (user task).
+
+## Phase 3 — remaining read-only intel
+
+- [ ] Read eMMC EXT_CSD (which boot area is active, bus config) with a
+      verified `mmc-utils` build — read-only invocation only.
+- [ ] Research the HiSilicon BSP lineage: `HiDPTAndroidV600R001C00SPC070`,
+      `hi3751v350`, kernel `4.9.127_s5`; locate any public source/SDK drops.
+- [ ] Analyze `mmcblk0boot0/1` (preloader/ATF candidates) and `slaveboot`.
+- [ ] Inventory projector-control paths (light source, fan, keystone,
+      autofocus): sysfs nodes, vendor daemons, ioctl users in stock userspace.
+- [ ] Understand the stock `Local Update` package format and signature
+      checks (analysis only — do not install anything).
+
+## Phase 4 — UART access (gated on board documentation)
+
+- [ ] Obtain board photos/schematics of **this exact** revision before
+      connecting anything; never guess pinout or voltage.
+- [ ] Passively sniff `ttyAMA0` during boot (115200 8N1): confirm U-Boot
+      banner and whether the prompt can be reached (`bootdelay=0` means
+      input must arrive very early, if accepted at all).
+- [ ] Document U-Boot's command set (`help`), especially `usb`, `fatload`,
+      `bootm`, `env` handling — **reading only**.
+
+## Phase 5 — USB boot feasibility (the goal)
+
+- [ ] Determine whether U-Boot initializes USB storage pre-boot
+      (`usb start` support in this build, from Phase 3/4 evidence).
+- [ ] If yes: prepare a USB stick with a kernel + DTB + rootfs built from the
+      captured artifacts (stock kernel first, vendor modules stay out).
+- [ ] First boot attempt loads everything into RAM over UART/USB and never
+      touches eMMC — stock Android must still boot after unplugging.
+- [ ] If no USB boot: evaluate booting via recovery partition image swap
+      (**write operation — requires explicit user approval and a tested
+      restore procedure first**) or a chroot/proot Linux userspace under the
+      stock kernel as a fallback milestone.
+
+## Phase 6 — projector hardware under custom Linux
+
+- [ ] Display pipeline (`hi_fb`, `hi_pq`, `hi_tde`) — needs BSP source;
+      without it, HDMI-in/panel output may be unattainable.
+- [ ] Light source, fan, thermal, keystone/autofocus drivers.
+- [ ] Audio, IR remote, AIC8800 Wi-Fi (firmware already archived).
+
+## Won't-assume list (verified traps)
+
+- `fastboot` partition ≠ Android fastboot protocol.
+- Vendor `su 0` ≠ unlocked bootloader.
+- `Boot Source Option` in the menu = HDMI/AV input selection, not a boot
+  device menu.
+- The public `kolezka/NL5H00X` repo is a related platform, **not** this
+  unit: different eMMC size and partition geometry — never run its scripts.

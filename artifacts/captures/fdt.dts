@@ -1,0 +1,775 @@
+/dts-v1/;
+
+/memreserve/	0x000000001c3ff000 0x0000000000001000;
+/memreserve/	0x000000001c400000 0x0000000000400000;
+/memreserve/	0x0000000000000000 0x0000000000001000;
+/memreserve/	0x0000000017bcf000 0x0000000000010000;
+/memreserve/	0x0000000017b4e000 0x0000000000080000;
+/memreserve/	0x000000001794d000 0x0000000000200000;
+/memreserve/	0x00000000178cc000 0x0000000000080000;
+/memreserve/	0x000000001774b000 0x0000000000180000;
+/memreserve/	0x000000001764a000 0x0000000000100000;
+/memreserve/	0x00000000175c9000 0x0000000000080000;
+/memreserve/	0x00000000175c7000 0x0000000000001000;
+/memreserve/	0x00000000175c5000 0x0000000000001000;
+/memreserve/	0x00000000175c2000 0x0000000000002000;
+/memreserve/	0x00000000175c0000 0x0000000000001000;
+/memreserve/	0x0000000016dd6000 0x00000000007e9000;
+/memreserve/	0x0000000010e00000 0x00000000032e3000;
+/memreserve/	0x0000000017d00000 0x0000000000200000;
+/ {
+	#address-cells = <0x01>;
+	#size-cells = <0x01>;
+	model = "Hi3751";
+	compatible = "hisilicon,hi3751";
+	interrupt-parent = <0x01>;
+
+	chosen {
+		pdmparam = "version=1.0.0.2 bootargsPart=0x17bcf000,0x10000 panelparamPart=0x17b4e000,0x80000 deviceinfoPart=0x1794d000,0x200000 logoPart=0x178cc000,0x80000 tconparamPart=0x1774b000,0x180000 tconparam=0x1764a000,0x100000 panelparam=0x175c9000,0x80000 gfx_zme_coef=0x175c7000,0x1000 VDP_STT=0x175c5000,0x1000 SR_ZME_COEF=0x175c2000,0x2000 ampinfo=0x175c0000,0x1000 GRAPHIC_HIFB_HD=0x16dd6000,0x7e9000 RuntimePart=0x10e00000,0x32e3000 ";
+		bootargs = "androidboot.hardware=bigfish selinux=1 androidboot.selinux=permissive androidboot.serialno=0123456789 firmware_class.path=/vendor/firmware/ console=ttyAMA0,115200 loglevel=3 no_console_suspend blkdevparts=mmcblk0:8M(fastboot),1M(bootargs),1M(bootargsbak),2M(slaveboot),40M(recovery),8M(panelparam),2M(deviceinfo),40M(logo),40M(boot),1M(dtbo),2M(atf),8M(trustedcore),10M(securestore),1M(versioninfo),1M(misc),1M(bootmusic),1M(bootmusicsec),1M(tconparam),1M(demura),1226M(system)ro,200M(vendor)ro,50M(atv),20M(log),100M(cache),-(userdata) skip_initramfs init=/init root=/dev/mmcblk0p20 rootwait mtdparts=hi_sfc:-(hi_sfc) pci=nomsi mmz=ddr,0,0,8M vmalloc=400M irqflood=20000 cgroup.memory=nokmem swapaccount=0 rootdelay=2 block.events_dfl_poll_msecs=2000 mem=1024M androidboot.mem.size=1024M hilog=on androidboot.projectid=384";
+	};
+
+	aliases {
+	};
+
+	memory {
+		device_type = "memory";
+		reg = <0x00 0x40000000>;
+	};
+
+	interrupt-controller@f8a01000 {
+		compatible = "arm,gic-v3";
+		#interrupt-cells = <0x03>;
+		#address-cells = <0x00>;
+		interrupt-controller;
+		reg = <0xf8800000 0x10000 0xf8840000 0x80000>;
+		linux,phandle = <0x01>;
+		phandle = <0x01>;
+	};
+
+	hi3751_clocks {
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		ranges;
+
+		hisilicon_clock {
+			compatible = "hi3751v350.clock", "hisilicon,clock-reset", "syscon";
+			reg = <0xf8a22000 0x1000 0xf8a20000 0x848>;
+			#clock-cells = <0x01>;
+			#reset-cells = <0x02>;
+			linux,phandle = <0x1b>;
+			phandle = <0x1b>;
+		};
+
+		osc {
+			#clock-cells = <0x00>;
+			compatible = "fixed-clock";
+			clock-frequency = <0x16e3600>;
+			linux,phandle = <0x02>;
+			phandle = <0x02>;
+		};
+
+		dpll_foutvco {
+			#clock-cells = <0x00>;
+			compatible = "hisilicon,pll-clk";
+			clocks = <0x02>;
+			reg = <0xf8a22000 0x01 0xf8a22004 0x01 0xf8a22150 0x01 0xf8a22238 0x05>;
+			clock-output-names = "dpll_foutvco";
+			pll-lock-shift = <0x06>;
+			linux,phandle = <0x03>;
+			phandle = <0x03>;
+		};
+
+		dpll_pst {
+			#clock-cells = <0x00>;
+			compatible = "hisilicon,pll-pst-clk";
+			clocks = <0x03>;
+			reg = <0xf8a22000 0x01 0xf8a22004 0x01>;
+			clock-output-names = "dpll_pst";
+		};
+
+		clk_ahb_200m {
+			#clock-cells = <0x00>;
+			compatible = "fixed-clock";
+			clock-frequency = <0xbebc200>;
+			linux,phandle = <0x04>;
+			phandle = <0x04>;
+		};
+
+		dma_clken {
+			#clock-cells = <0x00>;
+			compatible = "hisilicon,gate-clk";
+			clocks = <0x04>;
+			bit-shift = <0x08>;
+			reg = <0xf8a221cc 0x01>;
+			linux,phandle = <0x26>;
+			phandle = <0x26>;
+		};
+
+		clk24mhz {
+			compatible = "fixed-clock";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x16e3600>;
+			linux,phandle = <0x05>;
+			phandle = <0x05>;
+		};
+
+		clk3mhz {
+			compatible = "fixed-clock";
+			#clock-cells = <0x00>;
+			clock-frequency = <0x2dc6c0>;
+			linux,phandle = <0x06>;
+			phandle = <0x06>;
+		};
+
+		uart0_clken {
+			#clock-cells = <0x00>;
+			compatible = "hisilicon,gate-clk";
+			clocks = <0x05>;
+			bit-shift = <0x00>;
+			reg = <0xf8a22068 0x01>;
+			linux,phandle = <0x1f>;
+			phandle = <0x1f>;
+		};
+
+		uart1_clken {
+			#clock-cells = <0x00>;
+			compatible = "hisilicon,gate-clk";
+			clocks = <0x06>;
+			bit-shift = <0x07>;
+			reg = <0xf8003500 0x01>;
+			linux,phandle = <0x20>;
+			phandle = <0x20>;
+		};
+
+		sdio0_clock1sel {
+			#clock-cells = <0x01>;
+			compatible = "hisilicon,fixed-clock";
+			clock-frequency = <0x23c34600 0x17d78400>;
+			clock-output-names = "sdio0_sclk600m", "sdio0_sclk400m";
+			linux,phandle = <0x07>;
+			phandle = <0x07>;
+		};
+
+		sdio0_clk75m {
+			compatible = "fixed-factor-clock";
+			clocks = <0x07 0x00>;
+			#clock-cells = <0x00>;
+			clock-div = <0x08>;
+			clock-mult = <0x01>;
+			clock-output-names = "sdio0_sclk75m";
+			linux,phandle = <0x08>;
+			phandle = <0x08>;
+		};
+
+		sdio0_clk50m {
+			compatible = "fixed-factor-clock";
+			clocks = <0x07 0x01>;
+			#clock-cells = <0x00>;
+			clock-div = <0x08>;
+			clock-mult = <0x01>;
+			clock-output-names = "sdio0_sclk50m";
+			linux,phandle = <0x09>;
+			phandle = <0x09>;
+		};
+
+		sdio0_mux_clk1sel {
+			#clock-cells = <0x00>;
+			compatible = "hisilicon,mux-clock";
+			bit-shift = <0x07>;
+			clocks = <0x08 0x09>;
+			clock-output-names = "sdio0_clk1sel";
+			reg = <0xf8a2209c 0x01>;
+		};
+
+		sdio0_clksel {
+			#clock-cells = <0x01>;
+			compatible = "hisilicon,fixed-clock";
+			clock-frequency = <0x2faf080 0x17d7840>;
+			clock-output-names = "sdio0_clk50m", "sdio0_clk25m";
+			linux,phandle = <0x0a>;
+			phandle = <0x0a>;
+		};
+
+		sdio0_mux_clk {
+			#clock-cells = <0x00>;
+			compatible = "hisilicon,mux-clock";
+			bit-shift = <0x08>;
+			set-rate-reparent;
+			clocks = <0x0a 0x00 0x0a 0x01>;
+			reg = <0xf8a2209c 0x01>;
+			linux,phandle = <0x0b>;
+			phandle = <0x0b>;
+		};
+
+		sdio0_clken {
+			#clock-cells = <0x00>;
+			compatible = "hisilicon,gate-clk";
+			clocks = <0x0b>;
+			bit-shift = <0x01>;
+			set-rate-parent;
+			reg = <0xf8a2209c 0x01>;
+		};
+
+		sdio0_bus_clken {
+			#clock-cells = <0x00>;
+			compatible = "hisilicon,gate-clk";
+			clocks = <0x04>;
+			bit-shift = <0x00>;
+			reg = <0xf8a2209c 0x01>;
+		};
+
+		sdio1_clock2sel {
+			#clock-cells = <0x01>;
+			compatible = "hisilicon,fixed-clock";
+			clock-frequency = <0x2625a000 0x278493c0>;
+			clock-output-names = "sdio1_sclk640m", "sdio1_sclk663m";
+			linux,phandle = <0x0c>;
+			phandle = <0x0c>;
+		};
+
+		sdio1_sclk80m {
+			compatible = "fixed-factor-clock";
+			clocks = <0x0c 0x00>;
+			#clock-cells = <0x00>;
+			clock-div = <0x08>;
+			clock-mult = <0x01>;
+			clock-output-names = "sdio1_sclk80m";
+			linux,phandle = <0x0d>;
+			phandle = <0x0d>;
+		};
+
+		sdio1_sclk82m {
+			compatible = "fixed-factor-clock";
+			clocks = <0x0c 0x01>;
+			#clock-cells = <0x00>;
+			clock-div = <0x08>;
+			clock-mult = <0x01>;
+			clock-output-names = "sdio1_sclk82m";
+			linux,phandle = <0x0e>;
+			phandle = <0x0e>;
+		};
+
+		sdio1_mux_clk2sel {
+			#clock-cells = <0x00>;
+			compatible = "hisilicon,mux-clock";
+			bit-shift = <0x05>;
+			clocks = <0x0d 0x0e>;
+			clock-output-names = "sdio1_clk2sel";
+			reg = <0xf8a220a0 0x01>;
+		};
+
+		sdio1_clock1sel {
+			#clock-cells = <0x01>;
+			compatible = "hisilicon,fixed-clock";
+			clock-frequency = <0x4c4b4000 0x405f7e00 0x2cb41780>;
+			clock-output-names = "sdio1_sclk1280m", "sdio1_sclk1080m", "sdio1_sclk750m";
+			linux,phandle = <0x0f>;
+			phandle = <0x0f>;
+		};
+
+		sdio1_clk160m {
+			compatible = "fixed-factor-clock";
+			clocks = <0x0f 0x00>;
+			#clock-cells = <0x00>;
+			clock-div = <0x08>;
+			clock-mult = <0x01>;
+			clock-output-names = "sdio1_sclk160m";
+			linux,phandle = <0x10>;
+			phandle = <0x10>;
+		};
+
+		sdio1_clk135m {
+			compatible = "fixed-factor-clock";
+			clocks = <0x0f 0x01>;
+			#clock-cells = <0x00>;
+			clock-div = <0x08>;
+			clock-mult = <0x01>;
+			clock-output-names = "sdio1_sclk135m";
+			linux,phandle = <0x11>;
+			phandle = <0x11>;
+		};
+
+		sdio1_clk93m {
+			compatible = "fixed-factor-clock";
+			clocks = <0x0f 0x02>;
+			#clock-cells = <0x00>;
+			clock-div = <0x08>;
+			clock-mult = <0x01>;
+			clock-output-names = "sdio1_sclk93m";
+			linux,phandle = <0x12>;
+			phandle = <0x12>;
+		};
+
+		sdio1_mux_clk1sel {
+			#clock-cells = <0x00>;
+			compatible = "hisilicon,mux-clock";
+			bit-shift = <0x06>;
+			clocks = <0x10 0x11 0x12>;
+			clock-output-names = "sdio1_clk1sel";
+			reg = <0xf8a220a0 0x01>;
+		};
+
+		sdio1_clksel {
+			#clock-cells = <0x01>;
+			compatible = "hisilicon,fixed-clock";
+			clock-frequency = <0x80befc0 0x4c4b400 0x2faf080 0x17d7840>;
+			clock-output-names = "sdio1_clk135m", "sdio1_clk80m", "sdio1_clk50m", "sdio1_clk25m";
+			linux,phandle = <0x13>;
+			phandle = <0x13>;
+		};
+
+		sdio1_mux_clk {
+			#clock-cells = <0x00>;
+			compatible = "hisilicon,mux-clock";
+			clocks = <0x13 0x00 0x13 0x01 0x13 0x02 0x13 0x03>;
+			bit-shift = <0x08>;
+			set-rate-reparent;
+			reg = <0xf8a220a0 0x01>;
+			linux,phandle = <0x14>;
+			phandle = <0x14>;
+		};
+
+		sdio1_clken {
+			#clock-cells = <0x00>;
+			compatible = "hisilicon,gate-clk";
+			clocks = <0x14>;
+			bit-shift = <0x01>;
+			set-rate-parent;
+			reg = <0xf8a220a0 0x01>;
+		};
+
+		sdio1_bus_clken {
+			#clock-cells = <0x00>;
+			compatible = "hisilicon,gate-clk";
+			clocks = <0x04>;
+			bit-shift = <0x00>;
+			reg = <0xf8a220a0 0x01>;
+		};
+
+		hifmc_clksel {
+			#clock-cells = <0x01>;
+			compatible = "hisilicon,fixed-clock";
+			clock-frequency = <0xb71b00 0x1c9c380 0x2faf080 0x47868c0 0xbdc7fc0>;
+			clock-output-names = "hifmc_clk12m", "hifmc_clk30m", "hifmc_clk50m", "hifmc_clk75m", "hifmc_clk199m";
+			linux,phandle = <0x15>;
+			phandle = <0x15>;
+		};
+
+		hifmc_mux_clk {
+			#clock-cells = <0x00>;
+			compatible = "hisilicon,mux-clock";
+			bit-shift = <0x05>;
+			set-rate-reparent;
+			clocks = <0x15 0x00 0x15 0x00 0x15 0x00 0x15 0x00 0x15 0x01 0x15 0x02 0x15 0x00 0x15 0x00 0x15 0x03 0x15 0x00 0x15 0x00 0x15 0x00 0x15 0x04>;
+			reg = <0xf8a2205c 0x01>;
+			linux,phandle = <0x16>;
+			phandle = <0x16>;
+		};
+
+		hifmc_clken {
+			#clock-cells = <0x00>;
+			compatible = "hisilicon,gate-clk";
+			clocks = <0x16>;
+			bit-shift = <0x00>;
+			set-rate-parent;
+			reg = <0xf8a2205c 0x01>;
+			linux,phandle = <0x23>;
+			phandle = <0x23>;
+		};
+	};
+
+	psci {
+		compatible = "arm,psci-0.2";
+		method = "smc";
+	};
+
+	pmu {
+		compatible = "arm,cortex-a7-pmu";
+		interrupts = <0x01 0x07 0x04>;
+	};
+
+	idle-states {
+		entry-method = "arm,psci";
+
+		cpu-powerdown {
+			compatible = "arm,idle-state";
+			arm,psci-suspend-param = <0x10000>;
+			entry-latency-us = <0x14>;
+			exit-latency-us = <0x28>;
+			min-residency-us = <0x50>;
+			linux,phandle = <0x1d>;
+			phandle = <0x1d>;
+		};
+
+		cpu-standby {
+			compatible = "arm,idle-state";
+			arm,psci-suspend-param = <0x00>;
+			entry-latency-us = <0x3fffffff>;
+			exit-latency-us = <0x40000000>;
+			min-residency-us = <0xffffffff>;
+			linux,phandle = <0x1e>;
+			phandle = <0x1e>;
+		};
+	};
+
+	cpus {
+		#address-cells = <0x01>;
+		#size-cells = <0x00>;
+
+		cpu-map {
+
+			core0 {
+				cpu = <0x17>;
+			};
+
+			core1 {
+				cpu = <0x18>;
+			};
+
+			core2 {
+				cpu = <0x19>;
+			};
+
+			core3 {
+				cpu = <0x1a>;
+			};
+		};
+
+		cpu@0 {
+			compatible = "arm,cortex-a53";
+			device_type = "cpu";
+			reg = <0x00>;
+			clocks = <0x1b 0x158>;
+			clock-names = "cpu";
+			enable-method = "psci";
+			operating-points-v2 = <0x1c>;
+			cpu-idle-states = <0x1d 0x1e>;
+			linux,phandle = <0x17>;
+			phandle = <0x17>;
+		};
+
+		cpu@1 {
+			compatible = "arm,cortex-a53";
+			device_type = "cpu";
+			reg = <0x01>;
+			clocks = <0x1b 0x158>;
+			clock-names = "cpu";
+			enable-method = "psci";
+			operating-points-v2 = <0x1c>;
+			cpu-idle-states = <0x1d 0x1e>;
+			linux,phandle = <0x18>;
+			phandle = <0x18>;
+		};
+
+		cpu@2 {
+			compatible = "arm,cortex-a53";
+			device_type = "cpu";
+			reg = <0x02>;
+			clocks = <0x1b 0x158>;
+			clock-names = "cpu";
+			enable-method = "psci";
+			operating-points-v2 = <0x1c>;
+			cpu-idle-states = <0x1d 0x1e>;
+			linux,phandle = <0x19>;
+			phandle = <0x19>;
+		};
+
+		cpu@3 {
+			compatible = "arm,cortex-a53";
+			device_type = "cpu";
+			reg = <0x03>;
+			clocks = <0x1b 0x158>;
+			clock-names = "cpu";
+			enable-method = "psci";
+			operating-points-v2 = <0x1c>;
+			cpu-idle-states = <0x1d 0x1e>;
+			linux,phandle = <0x1a>;
+			phandle = <0x1a>;
+		};
+	};
+
+	reserved-memory {
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		ranges;
+
+		ramoops@20000000 {
+			compatible = "ramoops";
+			reg = <0x1dd00000 0x4000>;
+			console-size = <0x4000>;
+		};
+	};
+
+	trusted_core {
+		compatible = "trusted_core";
+		interrupts = <0x00 0x30 0x04>;
+	};
+
+	soc {
+		#address-cells = <0x01>;
+		#size-cells = <0x01>;
+		compatible = "simple-bus";
+		device_type = "soc";
+		interrupt-parent = <0x01>;
+		ranges;
+
+		chiptrim {
+			chiptrim_fephy = <0xb052100>;
+			compatible = "hisilicon,chiptrim";
+		};
+
+		amba {
+			#address-cells = <0x01>;
+			#size-cells = <0x01>;
+			compatible = "arm,amba-bus";
+			ranges;
+
+			timer {
+				compatible = "arm,armv7-timer";
+				always-on;
+				interrupts = <0x01 0x0d 0xf08 0x01 0x0e 0xf08 0x01 0x0b 0xf08 0x01 0x0a 0xf08>;
+				clock-frequency = <0x16e3600>;
+			};
+
+			timer@f8002000 {
+				compatible = "arm,sp804", "arm,primecell";
+				reg = <0xf8002000 0x1000>;
+				interrupts = <0x00 0x18 0x04>;
+				clocks = <0x02>;
+				status = "disable";
+			};
+
+			uart@f8b00000 {
+				compatible = "arm,pl011", "arm,primecell";
+				reg = <0xf8b00000 0x1000>;
+				interrupts = <0x00 0x31 0x04>;
+				clocks = <0x1f>;
+				clock-names = "apb_pclk";
+				status = "okay";
+			};
+
+			uart@f8006000 {
+				compatible = "arm,pl011", "arm,primecell";
+				reg = <0xf8006000 0x1000>;
+				interrupts = <0x00 0x32 0x04>;
+				clocks = <0x20>;
+				clock-names = "apb_pclk";
+				dma-names = "tx", "rx";
+				dmas = <0x21 0x00 0x21 0x01>;
+				status = "okay";
+			};
+		};
+
+		iocfg-controller@f8a21000 {
+			compatible = "hisilicon,hisilicon-iocfgctrl", "syscon";
+			reg = <0xf8a21000 0x1000>;
+			linux,phandle = <0x22>;
+			phandle = <0x22>;
+		};
+
+		emmc@f9830000 {
+			compatible = "hisilicon,sdhci";
+			reg = <0xf9830000 0x1000>;
+			reg-names = "hc_mem";
+			interrupts = <0x00 0x23 0x04>;
+			clocks = <0x1b 0x528>;
+			clock-names = "mmc_clk";
+			resets = <0x1b 0x528 0x10 0x1b 0x52c 0x01>;
+			reset-names = "crg_reset", "dll_reset";
+			crg_regmap = <0x1b>;
+			iocfg_regmap = <0x22>;
+			max-frequency = <0x7270e00>;
+			clock-frequency = <0x61a80>;
+			disable-wp;
+			non-removable;
+			bus-width = <0x08>;
+			cap-mmc-highspeed;
+			mmc-hs200-1_8v;
+			mmc-hs400-1_8v;
+			mmc-hs400-enhanced-strobe;
+			mmc-cmd-queue;
+			cap-mmc-hw-reset;
+			devid = <0x00>;
+			status = "ok";
+		};
+
+		hifmc100@f9800000 {
+			compatible = "hisilicon.hifmc100";
+			reg = <0xf9800000 0x1000 0xfa000000 0x1000>;
+			interrupts = <0x00 0x21 0x04>;
+			clocks = <0x23>;
+			clock-names = "clk";
+		};
+
+		ethernet@f9840000 {
+			compatible = "hisilicon,hi3751v600-eth";
+			reg = <0xf9840000 0x10000 0xf8a22000 0x1000 0xf8000028 0x01>;
+			interrupts = <0x00 0x11 0x04>;
+			clocks = <0x1b 0x270>;
+			clock-names = "hieth_clk";
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			phy-handle = <0x24 0x25>;
+
+			ethernet-phy-up@0 {
+				reg = <0x03>;
+				mac-address = [1c 2f a2 34 dd f8];
+				phy-mode = "mii";
+				phy-gpio-base = <0x00>;
+				phy-gpio-bit = <0x00>;
+				internal-phy;
+				linux,phandle = <0x24>;
+				phandle = <0x24>;
+			};
+
+			ethernet-phy-dw@1 {
+				reg = <0x01>;
+				phy-mode = "rgmii";
+				phy-gpio-base = <0x00>;
+				phy-gpio-bit = <0x00>;
+				linux,phandle = <0x25>;
+				phandle = <0x25>;
+			};
+		};
+
+		phy {
+			compatible = "hisilicon,hisi-usb-phy";
+			reg = <0xf8a22000 0x1000 0xff2f6000 0x2000 0xff2f4000 0x2000 0xff128000 0x2000>;
+			#phy-cells = <0x00>;
+			phy0_rg_hstx_pdrv_p = <0xa33c003>;
+			phy0_rg_vdiscref_sel = <0x120f0f>;
+			phy0_rg_vtxref_sel = <0x2663>;
+			phy0_hs_m_value = <0x8208>;
+			phy1_rg_hstx_pdrv_p = <0xa33c003>;
+			phy1_rg_vdiscref_sel = <0x120f0f>;
+			phy1_rg_vtxref_sel = <0x2663>;
+			phy1_hs_m_value = <0x8208>;
+			phy2_rg_hstx_pdrv_p = <0xa33c003>;
+			phy2_rg_vdiscref_sel = <0x120f0f>;
+			phy2_rg_vtxref_sel = <0x2663>;
+			phy2_hs_m_value = <0x8208>;
+		};
+
+		ehci@f9890000 {
+			compatible = "hisilicon,hi3751v350-ehci", "generic-ehci";
+			reg = <0xf9890000 0x1000>;
+			interrupts = <0x00 0x42 0x04>;
+		};
+
+		ohci@f9880000 {
+			compatible = "hisilicon,hi3751v350-ohci", "generic-ohci";
+			reg = <0xf9880000 0x1000>;
+			interrupts = <0x00 0x43 0x04>;
+		};
+
+		hidma@ff5c0000 {
+			compatible = "hisilicon,hisi-dma-1.0";
+			reg = <0xf8ca0000 0x1000>;
+			interrupts = <0x00 0x3f 0x04>;
+			clocks = <0x26>;
+			clock-names = "apb_pclk";
+			#dma-cells = <0x01>;
+			dma-channels = <0x20>;
+			dma-min-chan = <0x00>;
+			dma-requests = <0x10>;
+			dma-used-chans = <0x0f>;
+			status = "ok";
+			linux,phandle = <0x21>;
+			phandle = <0x21>;
+		};
+
+		virtdev {
+			compatible = "virt-device";
+			interrupts = <0x00 0x12 0x04 0x00 0x13 0x04 0x00 0x15 0x04 0x00 0x24 0x04 0x00 0x25 0x04 0x00 0x26 0x04 0x00 0x2f 0x04 0x00 0x4a 0x04 0x00 0x46 0x20 0x00 0x41 0x04 0x00 0x4b 0x04 0x00 0x4e 0x04 0x00 0x52 0x04 0x00 0x54 0x04 0x00 0x57 0x04 0x00 0x58 0x04 0x00 0x59 0x04 0x00 0x5a 0x04 0x00 0x5b 0x04 0x00 0x5d 0x04 0x00 0x5f 0x04 0x00 0x60 0x04 0x00 0x61 0x04 0x00 0x64 0x04 0x00 0x65 0x04 0x00 0x68 0x04 0x00 0x6c 0x04 0x00 0x7e 0x04>;
+			interrupt-names = "mddrc_irq", "DSP0TOA9", "SecInvokeirq", "hi_sci0_irq", "hi_sci1_irq", "aiao", "hi_ir_std_irq", "hi_vo_irq", "hi_v0f_irq", "cipher", "multicipher", "VPSS1_ISR", "hi_dmx_irq", "hi_aiao_irq", "hi_memc_me_irq", "hi_vbi_irq", "VICAP", "mmu_vdh", "hi_tde_irq", "VPSS0_ISR", "vdec_vdh", "hi_png_irq", "hi_jpeg_irq", "hi_tvd_irq", "venc", "vdec_scd", "hi_gpio_irq", "hi_stb_gpio_irq";
+		};
+
+		regulator@0xf8a23020 {
+			compatible = "hisilicon,hi3751v350-volt";
+			reg = <0xf8a23018 0x04>;
+			reg-names = "Hisilicon GPU Regulator";
+			regulator-name = "vdd-gpu";
+			regulator-min-microvolt = <0xc4888>;
+			regulator-max-microvolt = <0x155cc0>;
+			regulator-always-on;
+			status = "okay";
+			linux,phandle = <0x27>;
+			phandle = <0x27>;
+		};
+
+		gpu@0xff500000 {
+			compatible = "arm,mali-450", "arm,mali-utgard";
+			interrupt-parent = <0x01>;
+			reg = <0xff500000 0x10000>;
+			interrupts = <0x00 0x14 0x04 0x00 0x14 0x04 0x00 0x14 0x04 0x00 0x14 0x04 0x00 0x14 0x04 0x00 0x14 0x04 0x00 0x14 0x04 0x00 0x14 0x04>;
+			interrupt-names = "IRQGP", "IRQGPMMU", "IRQPP0", "IRQPPMMU0", "IRQPP1", "IRQPPMMU1", "IRQPMU", "IRQPP";
+			irq_affinity = <0x04>;
+			pmu_domain_config = <0x01 0x02 0x02 0x00 0x00 0x00 0x00 0x00 0x00 0x01 0x02 0x00>;
+			pmu_switch_delay = <0x1ff>;
+			#cooling-cells = <0x02>;
+			clocks = <0x1b 0x124>;
+			clock-names = "clk_mali";
+			mali-supply = <0x27>;
+			default-frequency = <0x1dcd6500>;
+			max-utilization = <0x3c>;
+			min-utilization = <0x1e>;
+			max-frequency = <0x1dcd6500>;
+			min-frequency = <0x1dcd6500>;
+			operating-points = <0x7a120 0x00>;
+			cooling-min-state = <0x00>;
+			cooling-max-state = <0x06>;
+			status = "okay";
+		};
+	};
+
+	opp_table1 {
+		compatible = "operating-points-v2";
+		opp-shared;
+		linux,phandle = <0x1c>;
+		phandle = <0x1c>;
+
+		opp@800000000 {
+			opp-hz = <0x00 0x2faf0800>;
+			opp-microvolt = <0x00>;
+			opp-hpm = <0x00>;
+			clock-latency-ns = <0x493e0>;
+			opp-suspend;
+		};
+
+		opp@1000000000 {
+			opp-hz = <0x00 0x3b9aca00>;
+			opp-microvolt = <0x00>;
+			opp-hpm = <0x00>;
+			clock-latency-ns = <0x493e0>;
+			normal-mode;
+		};
+
+		opp@1500000000 {
+			opp-hz = <0x00 0x59682f00>;
+			opp-microvolt = <0x00>;
+			opp-hpm = <0x00>;
+			clock-latency-ns = <0x493e0>;
+			turbo-mode;
+		};
+	};
+
+	firmware {
+
+		android {
+			compatible = "android,firmware";
+
+			fstab {
+				compatible = "android,fstab";
+
+				vendor {
+					compatible = "android,vendor";
+					dev = "/dev/block/platform/soc/f9830000.emmc/by-name/vendor";
+					type = "ext4";
+					mnt_flags = "ro,barrier=1,inode_readahead_blks=8";
+					fsmgr_flags = "wait";
+				};
+			};
+		};
+	};
+};

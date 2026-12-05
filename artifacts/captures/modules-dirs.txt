@@ -1,0 +1,22 @@
+total 23416
+drwxr-xr-x 2 root shell    4096 2008-12-31 16:00 .
+drwxr-xr-x 8 root shell    4096 2008-12-31 16:00 ..
+-rw-r--r-- 1 root root   400128 2008-12-31 16:00 aic8800_fdrv.ko
+-rw-r--r-- 1 root root    55176 2008-12-31 16:00 aic_btusb.ko
+-rw-r--r-- 1 root root     7372 2008-12-31 16:00 aic_btusb_external_featrue.ko
+-rw-r--r-- 1 root root    58392 2008-12-31 16:00 aic_load_fw.ko
+-rw-r--r-- 1 root root   580792 2008-12-31 16:00 atbm6032.ko
+-rw-r--r-- 1 root root    60796 2008-12-31 16:00 btusb.ko
+-rw-r--r-- 1 root root   455040 2008-12-31 16:00 mac80211.ko
+-rw-r--r-- 1 root root  1914468 2008-12-31 16:00 rtl8188gtv.ko
+-rw-r--r-- 1 root root  2068388 2008-12-31 16:00 rtl8723bu.ko
+-rw-r--r-- 1 root root  2371992 2008-12-31 16:00 rtl8723du.ko
+-rw-r--r-- 1 root root  2776260 2008-12-31 16:00 rtl8731au.ko
+-rw-r--r-- 1 root root  2115244 2008-12-31 16:00 rtl8731bu.ko
+-rw-r--r-- 1 root root  3143484 2008-12-31 16:00 rtl8821cu.ko
+-rw-r--r-- 1 root root  3754232 2008-12-31 16:00 rtl8822bu.ko
+-rw-r--r-- 1 root root  3698100 2008-12-31 16:00 rtl8822cu.ko
+-rw-r--r-- 1 root root   561308 2008-12-31 16:00 tntfs_hisilicon.ko
+---
+---
+4.9.127_s5

@@ -1,0 +1,9 @@
+# Local device configuration (never commit real IPs)
+.env
+
+# Raw device dumps — may contain serial numbers, MAC addresses,
+# Wi-Fi credentials and other personal data. Keep local copies only;
+# everything is reproducible with scripts/backup-partitions.sh.
+artifacts/backups/
+*.img
+*-kernel.bin
