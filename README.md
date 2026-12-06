@@ -93,3 +93,7 @@ move, in `experiments/`:
    what hardware support exists and where it lives
 3. [003 — boot chain and full backup](experiments/003-boot-chain-and-backup.md):
    U-Boot, boot image format, verified full backup
+4. [004 — boot-chain leftovers + BSP lineage](experiments/004-bootchain-leftovers-and-bsp-lineage.md):
+   empty boot0, slaveboot/ATF, OpenHarmony discovery
+5. [005 — OpenHarmony port evaluation](experiments/005-openharmony-port-evaluation.md):
+   what's public for hi3751v350, what's still closed

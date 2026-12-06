@@ -55,6 +55,16 @@ below except the last ones is achievable read-only.
 - [x] Analyze `mmcblk0boot0/1` (empty — board boots from user area only) and
       `slaveboot` (second U-Boot-style bootloader for the companion core),
       `atf` (ATF-2.0 BL31, HiDPTSmartSDK V2R1) — 2026-12-06, experiment 004.
+- [x] Evaluate the OpenHarmony hi3751v350 port completeness — 2026-12-06,
+      experiment 005: base platform + GPU + DT public on kernel 5.10;
+      display pipeline (`hi_fb`/`hi_pq`/`hi_tde`) is binary-lib-only,
+      kernel-side drivers not in the public patch set.
+- [ ] Look for the full HiDPTSmartSDK V2R1 drop (would close the
+      display-driver gap).
+- [ ] Inventory projector-control paths (light source, fan, keystone,
+      autofocus): sysfs nodes, vendor daemons, ioctl users in stock userspace.
+- [ ] Understand the stock `Local Update` package format and signature
+      checks (analysis only — do not install anything).
 - [ ] Inventory projector-control paths (light source, fan, keystone,
       autofocus): sysfs nodes, vendor daemons, ioctl users in stock userspace.
 - [ ] Understand the stock `Local Update` package format and signature
