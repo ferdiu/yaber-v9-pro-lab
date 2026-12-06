@@ -98,6 +98,8 @@ below except the last ones is achievable read-only.
 
 ## Phase 4 — UART access (gated on board documentation)
 
+**Procedure documented: [docs/UART-PREP.md](UART-PREP.md)** (2026-12-06)
+
 - [ ] Obtain board photos/schematics of **this exact** revision before
       connecting anything; never guess pinout or voltage. (2026-12-06,
       experiment 013: FCC test report archived — Pro V9 confirmed
