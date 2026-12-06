@@ -1,0 +1,36 @@
+# Fixup for the one failing hunk when applying hispark_phoenix.patch
+# (generated against OpenHarmony master) onto the OpenHarmony-3.1-Release
+# branch of kernel_linux_5.10. The rejected hunk references
+# dma_buf_process_info_init_debugfs(), which does not exist on this branch;
+# this fixup wires only create_heapfs, adapted to the branch's code.
+# The other reject (scripts/Makefile.build, dropping -fverbose-asm from
+# %.s targets) is cosmetic and intentionally left unapplied.
+--- a/drivers/dma-buf/dma-buf.c
++++ b/drivers/dma-buf/dma-buf.c
+@@ -1712,12 +1712,21 @@
+ 	d = debugfs_create_file("bufinfo", S_IRUGO, dma_buf_debugfs_dir,
+ 				NULL, &dma_buf_debug_fops);
+ 	if (IS_ERR(d)) {
+-		pr_debug("dma_buf: debugfs: failed to create node bufinfo\n");
+-		debugfs_remove_recursive(dma_buf_debugfs_dir);
+-		dma_buf_debugfs_dir = NULL;
+-		err = PTR_ERR(d);
++		pr_err("dma_buf: debugfs: failed to create node bufinfo\n");
++		goto err;
+ 	}
+ 
+-	return err;
++	d = debugfs_create_file("create_heapfs", 0644, dma_buf_debugfs_dir, NULL,
++			&dma_heaps_create_fops);
++	if (IS_ERR(d)) {
++		pr_err("dma_buf: debugfs: failed to create node create_heapfs\n");
++		goto err;
++	}
++
++	return 0;
++err:
++	ret = PTR_ERR(d);
++	debugfs_remove_recursive(dma_buf_debugfs_dir);
++	dma_buf_debugfs_dir = NULL;
++	return ret;
+ }

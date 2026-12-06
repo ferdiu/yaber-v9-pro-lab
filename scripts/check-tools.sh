@@ -14,6 +14,15 @@ for tool in adb git sha256sum gzip tar dtc file strings xxd; do
     fi
 done
 
+# Kernel build tools (Phase 5a; only needed for scripts/build-kernel.sh)
+for tool in make gcc bc bison flex openssl arm-linux-gnu-gcc; do
+    if command -v "$tool" >/dev/null 2>&1; then
+        printf '%-14s %s\n' "$tool" OK
+    else
+        printf '%-14s %s\n' "$tool" "MISSING (kernel build only)"
+    fi
+done
+
 if [ "$missing" -eq 1 ]; then
     echo
     echo "Install the missing tools before using the other scripts."

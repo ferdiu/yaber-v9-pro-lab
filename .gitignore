@@ -8,3 +8,6 @@ artifacts/backups/
 *.img
 *-kernel.bin
 raw/
+
+# Kernel build outputs (reproducible via scripts/build-kernel.sh)
+artifacts/build/
