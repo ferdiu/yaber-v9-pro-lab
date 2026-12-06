@@ -108,6 +108,11 @@ below except the last ones is achievable read-only.
 
 ## Phase 5 — USB boot feasibility (the goal)
 
+**Design documented: [docs/USB-BOOT-PLAN.md](USB-BOOT-PLAN.md)**
+(2026-12-06) — strategies A (RAM-only via U-Boot), B (USB rootfs),
+C (TFTP / chroot fallbacks), decision gates G1–G6, fan-control as a hard
+pre-lamp requirement.
+
 - [ ] Determine whether U-Boot initializes USB storage pre-boot
       (`usb start` support in this build, from Phase 3/4 evidence).
 - [ ] If yes: prepare a USB stick with a kernel + DTB + rootfs built from the
