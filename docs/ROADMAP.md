@@ -76,22 +76,11 @@ below except the last ones is achievable read-only.
       2026-12-06, experiment 007: ODM is newlink/Rigal; motorized focus,
       6-axis IMU auto-keystone, camera AF confirmed; fan/lamp path is
       `cmdsrv` → `HI_UNF_PWM_*` → `/dev/hi_pwm` (replicable, documented API).
-- [ ] Understand the stock `Local Update` package format and signature
-      checks (analysis only — do not install anything).
-- [x] BADBOX 2.0 IoC audit of stock images (sibling P63 unit shipped
-      ad-fraud malware) — 2026-12-06, experiment 010: **clean**, no known
-      IoCs; `Service2.apk` individually verified benign-looking.
-- [x] Inventory projector-control paths — 2026-12-06, experiment 006:
-      ~50 `/dev/hi_*` nodes (full MSP surface), keystone is property-driven
-      (software PQ op), autofocus via `newlink` ODM services; fan/lamp have
-      no generic kernel interface — driven by `hwsysmanager` via
-      `hi_pwm`/`hi_lsadc` (flagged as the safety-critical item).
-- [x] Analyze `system`/`vendor` images offline from the backup —
-      2026-12-06, experiment 007: ODM is newlink/Rigal; motorized focus,
-      6-axis IMU auto-keystone, camera AF confirmed; fan/lamp path is
-      `cmdsrv` → `HI_UNF_PWM_*` → `/dev/hi_pwm` (replicable, documented API).
-- [ ] Understand the stock `Local Update` package format and signature
-      checks (analysis only — do not install anything).
+- [x] Understand the stock `Local Update` mechanism — 2026-12-06,
+      experiment 011: ODM path is `/vendor/bin/nl_usb_update.sh`, run as
+      root at every boot, sourcing `newlink_update.sh` from any USB stick
+      (unsigned root hook — noted, not used). Open sub-item: recovery's
+      `update.zip` signature policy (unpack recovery ramdisk offline).
 - [x] BADBOX 2.0 IoC audit of stock images (sibling P63 unit shipped
       ad-fraud malware) — 2026-12-06, experiment 010: **clean**, no known
       IoCs; `Service2.apk` individually verified benign-looking.

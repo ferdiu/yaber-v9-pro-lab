@@ -107,3 +107,5 @@ move, in `experiments/`:
    full eMMC register dump with zero writes; boot=user area, healthy
 10. [010 — BADBOX 2.0 audit](experiments/010-badbox-audit.md):
     stock images clean of known malware IoCs
+11. [011 — Local Update mechanism](experiments/011-local-update-mechanism.md):
+    root USB hook (`newlink_update.sh`), recovery signature question
