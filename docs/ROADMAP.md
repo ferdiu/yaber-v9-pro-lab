@@ -78,6 +78,9 @@ below except the last ones is achievable read-only.
       `cmdsrv` → `HI_UNF_PWM_*` → `/dev/hi_pwm` (replicable, documented API).
 - [ ] Understand the stock `Local Update` package format and signature
       checks (analysis only — do not install anything).
+- [x] BADBOX 2.0 IoC audit of stock images (sibling P63 unit shipped
+      ad-fraud malware) — 2026-12-06, experiment 010: **clean**, no known
+      IoCs; `Service2.apk` individually verified benign-looking.
 - [x] Inventory projector-control paths — 2026-12-06, experiment 006:
       ~50 `/dev/hi_*` nodes (full MSP surface), keystone is property-driven
       (software PQ op), autofocus via `newlink` ODM services; fan/lamp have
@@ -89,6 +92,9 @@ below except the last ones is achievable read-only.
       `cmdsrv` → `HI_UNF_PWM_*` → `/dev/hi_pwm` (replicable, documented API).
 - [ ] Understand the stock `Local Update` package format and signature
       checks (analysis only — do not install anything).
+- [x] BADBOX 2.0 IoC audit of stock images (sibling P63 unit shipped
+      ad-fraud malware) — 2026-12-06, experiment 010: **clean**, no known
+      IoCs; `Service2.apk` individually verified benign-looking.
 
 ## Phase 4 — UART access (gated on board documentation)
 

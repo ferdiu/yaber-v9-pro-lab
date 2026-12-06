@@ -105,3 +105,5 @@ move, in `experiments/`:
    Whale OS/LT6XX family docs, our fan/motor/NTC thermal spec
 9. [009 — EXT_CSD via debugfs](experiments/009-extcsd-via-debugfs.md):
    full eMMC register dump with zero writes; boot=user area, healthy
+10. [010 — BADBOX 2.0 audit](experiments/010-badbox-audit.md):
+    stock images clean of known malware IoCs
