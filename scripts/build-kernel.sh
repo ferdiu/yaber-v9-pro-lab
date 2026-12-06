@@ -58,6 +58,10 @@ cmd_prepare() {
     # OH's dma-buf.c includes "securec.h" from a separate OH repo;
     # install our minimal shim (see patches/securec-shim.h header comment).
     cp ../../patches/securec-shim.h drivers/dma-buf/securec.h
+    # YABER Pro V9 board DTS (Phase 5a step 2)
+    cp ../../kernel-dts/yaber-pro-v9.dts arch/arm/boot/dts/
+    grep -q 'yaber-pro-v9.dtb' arch/arm/boot/dts/Makefile || \
+        echo 'dtb-$(CONFIG_ARCH_S5) += yaber-pro-v9.dtb' >> arch/arm/boot/dts/Makefile
     cp "$DEFCONFIG" arch/arm/configs/
     make hispark_phoenix_standard_defconfig
     cd - >/dev/null

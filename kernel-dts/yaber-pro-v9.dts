@@ -1,0 +1,124 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * YABER Pro V9 (NL5H00X) board device tree — USB-boot lab kernel.
+ *
+ * Derived from the OpenHarmony HiSpark Phoenix (hi3751v350) tree and the
+ * device-captured running FDT (artifacts/captures/fdt.dts). The SoC-level
+ * nodes are identical to the phoenix board (verified node-by-node,
+ * experiment 017); this file adds only the YABER board delta:
+ *
+ *  - chosen/pdmparam: vendor memory-layout descriptor, copied verbatim
+ *    from the running FDT (vendor media libs parse it if ever used).
+ *  - bootargs for a RAM-initramfs Linux (no Android parameters).
+ *  - reserved-memory: replicates the bootloader's 17 /memreserve/
+ *    carve-outs so our kernel never touches vendor staging areas
+ *    (panelparam/logo/deviceinfo copies, graphics HIFB region,
+ *    the 64 MiB MMZ window at 0x1c400000, and the ATF/secure region
+ *    at 0x17d00000). The captured ramoops site (0x1dd00000, 16 KiB)
+ *    matches the phoenix dtsi and is inherited from it.
+ *
+ * Note: the captured cmdline says "mmz=ddr,0,0,8M" but the running FDT
+ * reserves a 64 MiB window at 0x1c400000; we reserve what the hardware
+ * actually carves out (see experiments/017).
+ */
+
+#include "hi3751v350.dts"
+
+/ {
+	model = "YABER Pro V9 (NL5H00X)";
+	compatible = "yaber,pro-v9", "hisilicon,hi3751";
+
+	chosen {
+		/* verbatim from the running FDT (bootloader-populated) */
+		pdmparam = "version=1.0.0.2 bootargsPart=0x17bcf000,0x10000 panelparamPart=0x17b4e000,0x80000 deviceinfoPart=0x1794d000,0x200000 logoPart=0x178cc000,0x80000 tconparamPart=0x1774b000,0x180000 tconparam=0x1764a000,0x100000 panelparam=0x175c9000,0x80000 gfx_zme_coef=0x175c7000,0x1000 VDP_STT=0x175c5000,0x1000 SR_ZME_COEF=0x175c2000,0x2000 ampinfo=0x175c0000,0x1000 GRAPHIC_HIFB_HD=0x16dd6000,0x7e9000 RuntimePart=0x10e00000,0x32e3000 ";
+		/* RAM initramfs lab kernel; serial console on ttyAMA0.
+		 * blkdevparts kept so partition names match the stock layout
+		 * (read-only inspection only). */
+		bootargs = "console=ttyAMA0,115200 loglevel=7 mem=1024M vmalloc=400M mmz=ddr,0,0,8M rdinit=/init blkdevparts=mmcblk0:8M(fastboot),1M(bootargs),1M(bootargsbak),2M(slaveboot),40M(recovery),8M(panelparam),2M(deviceinfo),40M(logo),40M(boot),1M(dtbo),2M(atf),8M(trustedcore),10M(securestore),1M(versioninfo),1M(misc),1M(bootmusic),1M(bootmusicsec),1M(tconparam),1M(demura),1226M(system)ro,200M(vendor)ro,50M(atv),20M(log),100M(cache),-(userdata)";
+		stdout-path = &uart0; /* uart@f8b00000, 115200 8N1 */
+	};
+};
+
+/* Add the bootloader carve-outs to the inherited reserved-memory node
+ * (which already carries ramoops@0x1dd00000 + an 8 MiB CMA pool). */
+&{/reserved-memory} {
+	#address-cells = <1>;
+	#size-cells = <1>;
+
+	boottramp@0 {
+		reg = <0x00000000 0x1000>;
+		no-map;
+	};
+	runtime@10e00000 {
+		/* RuntimePart */
+		reg = <0x10e00000 0x32e3000>;
+		no-map;
+	};
+	graphic_hifb_hd@16dd6000 {
+		reg = <0x16dd6000 0x7e9000>;
+		no-map;
+	};
+	ampinfo@175c0000 {
+		reg = <0x175c0000 0x1000>;
+		no-map;
+	};
+	sr_zme_coef@175c2000 {
+		reg = <0x175c2000 0x2000>;
+		no-map;
+	};
+	vdp_stt@175c5000 {
+		reg = <0x175c5000 0x1000>;
+		no-map;
+	};
+	gfx_zme_coef@175c7000 {
+		reg = <0x175c7000 0x1000>;
+		no-map;
+	};
+	panelparam@175c9000 {
+		reg = <0x175c9000 0x80000>;
+		no-map;
+	};
+	tconparam@1764a000 {
+		reg = <0x1764a000 0x100000>;
+		no-map;
+	};
+	tconparam_part@1774b000 {
+		reg = <0x1774b000 0x180000>;
+		no-map;
+	};
+	logo_part@178cc000 {
+		reg = <0x178cc000 0x80000>;
+		no-map;
+	};
+	deviceinfo_part@1794d000 {
+		reg = <0x1794d000 0x200000>;
+		no-map;
+	};
+	panelparam_part@17b4e000 {
+		reg = <0x17b4e000 0x80000>;
+		no-map;
+	};
+	bootargs_part@17bcf000 {
+		reg = <0x17bcf000 0x10000>;
+		no-map;
+	};
+	secure_atf@17d00000 {
+		/* unnamed 2 MiB in the running FDT; ATF/secure scratch */
+		reg = <0x17d00000 0x200000>;
+		no-map;
+	};
+	vendor_hdr@1c3ff000 {
+		reg = <0x1c3ff000 0x1000>;
+		no-map;
+	};
+	/* 64 MiB MMZ window 0x1c400000..0x20400000, split around the
+	 * inherited ramoops@0x1dd00000 (16 KiB) to avoid overlap. */
+	mmz_a@1c400000 {
+		reg = <0x1c400000 0x1900000>;
+		no-map;
+	};
+	mmz_b@1dd04000 {
+		reg = <0x1dd04000 0x26fc000>;
+		no-map;
+	};
+};
