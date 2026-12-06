@@ -92,6 +92,16 @@ root from the USB stick (`root=/dev/sda1 rootwait`). Still zero eMMC writes.
 5. Dry-run everything in QEMU `-M virt` where possible (sanity, not
    fidelity).
 
+### Phase 5c (optional, later): forward-port to 6.12 LTS
+
+5.10 LTS is EOL Dec 2026; OpenHarmony ships no phoenix patch for 6.6+.
+A forward-port is feasible (experiment 015): core SoC support is ~35
+self-contained files (mach-s5, clk, DTS, `phy-hisi-usb` — USB host is
+`generic-ehci`); risk concentrates in `sdhci-hi3751v350` + 5 mmc-core
+hook files. Vendor Wi-Fi/BT (544 files) and GPU utgard (171 files,
+mainline `lima` as alternative) can be dropped. Deferred until 5.10
+has identified the actually-needed driver set.
+
 ## Decision gates
 
 | Gate | Go condition |
