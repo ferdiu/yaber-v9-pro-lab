@@ -109,3 +109,5 @@ move, in `experiments/`:
     stock images clean of known malware IoCs
 11. [011 — Local Update mechanism](experiments/011-local-update-mechanism.md):
     root USB hook (`newlink_update.sh`), recovery signature question
+12. [012 — U-Boot capability check](experiments/012-uboot-capability-check.md):
+    USB boot + TFTP + Ctrl+C interrupt confirmed offline

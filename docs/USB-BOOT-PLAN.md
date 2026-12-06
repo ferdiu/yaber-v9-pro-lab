@@ -27,11 +27,15 @@ unplug the stick, and the projector boots Android exactly as before.
 1. **Does U-Boot listen on the UART?** (`bootdelay=0` — input must arrive
    early; HiSilicon U-Boot often still accepts a keypress or `ctrl-c`
    window.) → Phase 4, hardware.
-2. **Does this U-Boot build support USB storage?** (`usb start`, `fatload`)
-   → answerable from the `fastboot.img` binary offline *before* soldering:
-   `strings`/`grep` for `usb start`, `fatload`, `usb_storage` in the dump.
-3. **Does it support network boot as a fallback?** (`tftpboot` — env has
-   `ipaddr`/`serverip`/`bootfile=uImage` defaults, a good sign.)
+2. ~~**Does this U-Boot build support USB storage?**~~ **YES** — resolved
+   offline 2026-12-06 (experiment 012): `fatload`/`ext4load`, USB storage
+   stack, explicit `usbboot`/"boot from USB device" strings.
+3. ~~**Does it support network boot as a fallback?**~~ **YES** —
+   `tftpboot`/`bootp`/`ping` confirmed in the binary (experiment 012).
+   Also confirmed: Ctrl+C autoboot interrupt exists, `loadb`/`loady`
+   serial download available; caveat: no `bootm`/`bootz` strings (HiSilicon
+   uses its own image loader — settle the command set at first UART
+   session).
 
 ## Boot strategy (preferred order)
 
