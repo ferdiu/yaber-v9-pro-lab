@@ -99,3 +99,5 @@ move, in `experiments/`:
    what's public for hi3751v350, what's still closed
 6. [006 — projector-control inventory](experiments/006-projector-control-inventory.md):
    /dev/hi_* nodes, vendor daemons, keystone/autofocus, the fan problem
+7. [007 — offline image analysis](experiments/007-offline-image-analysis.md):
+   newlink/Rigal ODM layer, motor focus + IMU + camera AF, cmdsrv PWM path

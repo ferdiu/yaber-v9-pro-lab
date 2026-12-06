@@ -66,8 +66,10 @@ below except the last ones is achievable read-only.
       (software PQ op), autofocus via `newlink` ODM services; fan/lamp have
       no generic kernel interface — driven by `hwsysmanager` via
       `hi_pwm`/`hi_lsadc` (flagged as the safety-critical item).
-- [ ] Analyze `system`/`vendor` images offline from the backup (daemons,
-      init.rc, pdmparams) — host-side, zero risk.
+- [x] Analyze `system`/`vendor` images offline from the backup —
+      2026-12-06, experiment 007: ODM is newlink/Rigal; motorized focus,
+      6-axis IMU auto-keystone, camera AF confirmed; fan/lamp path is
+      `cmdsrv` → `HI_UNF_PWM_*` → `/dev/hi_pwm` (replicable, documented API).
 - [ ] Understand the stock `Local Update` package format and signature
       checks (analysis only — do not install anything).
 - [x] Inventory projector-control paths — 2026-12-06, experiment 006:
@@ -75,8 +77,10 @@ below except the last ones is achievable read-only.
       (software PQ op), autofocus via `newlink` ODM services; fan/lamp have
       no generic kernel interface — driven by `hwsysmanager` via
       `hi_pwm`/`hi_lsadc` (flagged as the safety-critical item).
-- [ ] Analyze `system`/`vendor` images offline from the backup (daemons,
-      init.rc, pdmparams) — host-side, zero risk.
+- [x] Analyze `system`/`vendor` images offline from the backup —
+      2026-12-06, experiment 007: ODM is newlink/Rigal; motorized focus,
+      6-axis IMU auto-keystone, camera AF confirmed; fan/lamp path is
+      `cmdsrv` → `HI_UNF_PWM_*` → `/dev/hi_pwm` (replicable, documented API).
 - [ ] Understand the stock `Local Update` package format and signature
       checks (analysis only — do not install anything).
 
