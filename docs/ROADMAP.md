@@ -66,7 +66,15 @@ below except the last ones is achievable read-only.
       log, but no public source drop found. Sibling-project docs
       (Vibhav-Aggarwal/hi3751v350-projector) cover the ODM layer
       (fan/stepper/IMU/thermal/IR) — our own ZYCustom.ini extracted and
-      archived.
+      archived. **Re-checked 2026-12-06:** OpenHarmony
+      `device_soc_hisilicon` still ships the same 104 kernel-source files
+      on every branch (master, 3.1, 4.0, 5.0): mmz/osal/himedia, gpio, i2c,
+      hiirq, hiproc, devfreq, regulator, gt911, fm11nt081d, hidev — **no
+      fb/pq/tde/vo/hdmi/demux kernel sources** (DeepWiki's claims of
+      gpu-utgard/wifi sources under hi3751v350 are inaccurate). Other SDKs
+      found are for different silicon (Hi3751V320/Android 4.4 via whycan
+      forum; HiSTBLinux for Hi3798Mx). Status: exhausted public channels;
+      keep as background item.
 - [x] Inventory projector-control paths — 2026-12-06, experiment 006:
       ~50 `/dev/hi_*` nodes (full MSP surface), keystone is property-driven
       (software PQ op), autofocus via `newlink` ODM services; fan/lamp have
