@@ -103,3 +103,5 @@ move, in `experiments/`:
    newlink/Rigal ODM layer, motor focus + IMU + camera AF, cmdsrv PWM path
 8. [008 — sibling project + ZYCustom.ini](experiments/008-sibling-project-and-zycustom.md):
    Whale OS/LT6XX family docs, our fan/motor/NTC thermal spec
+9. [009 — EXT_CSD via debugfs](experiments/009-extcsd-via-debugfs.md):
+   full eMMC register dump with zero writes; boot=user area, healthy

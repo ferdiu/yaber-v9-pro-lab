@@ -43,10 +43,11 @@ below except the last ones is achievable read-only.
 
 ## Phase 3 — remaining read-only intel
 
-- [ ] Read eMMC EXT_CSD (which boot area is active, bus config) with a
-      verified `mmc-utils` build — read-only invocation only. **Blocked:**
-      pushing the binary to the device violates the no-write rule; needs an
-      explicit user exception.
+- [x] Read eMMC EXT_CSD — done 2026-12-06 (experiment 009) **without any
+      push**: the 4.9 kernel exposes the raw register at
+      `/sys/kernel/debug/mmc0/mmc0:0001/ext_csd`. Boot = user area
+      (PARTITION_CONFIG 0x38), no write-protect configured, eMMC healthy
+      (0-10% life used), HS400 8-bit @120 MHz.
 - [x] Research the HiSilicon BSP lineage — **breakthrough 2026-12-06**
       (experiment 004): Hi3751V350 is a publicly supported OpenHarmony
       platform ("HiSpark Phoenix"): public defconfig, kernel patches, build
