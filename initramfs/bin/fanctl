@@ -24,12 +24,23 @@ BACKEND=stub
 
 log() { echo "[fanctl] $*"; }
 
+lsadc_init_done=0
+lsadc_init() {  # vendor init order (exp 020): timing, start, config, enable
+    devmem "$LSADC_TIMING1_REG" 32 0          || return 1
+    devmem "$LSADC_TIMING2_REG" 32 "$LSADC_TIMING2_VAL" || return 1
+    devmem "$LSADC_START_REG"   32 1          || return 1
+    devmem "$LSADC_CONFIG_REG"  32 "$LSADC_CONFIG_VAL"  || return 1
+    devmem "$LSADC_ENABLE_REG"  32 1          || return 1
+    lsadc_init_done=1
+    log "lsadc initialised (config=$(printf 0x%x "$LSADC_CONFIG_VAL"))"
+}
+
 read_temp_mc() {  # returns milli-°C on stdout, or empty on failure
     case "$BACKEND" in
     devmem)
-        [ -n "${LSADC_REG:-}" ] || return 1
-        raw=$(devmem "$LSADC_REG" 32 2>/dev/null) || return 1
-        awk -v raw="$raw" -v vmax="${LSADC_MAX:-4095}" '
+        [ "$lsadc_init_done" = 1 ] || lsadc_init || return 1
+        raw=$(devmem "$LSADC_DATA_REG" 32 2>/dev/null) || return 1
+        awk -v raw="$raw" -v vmax="${LSADC_MAX:-1023}" '
         BEGIN{
             v  = raw/vmax*3.3;                 # LSADC voltage
             if (v<=0.001 || v>=3.299) exit 1;  # open/short -> fail
@@ -61,11 +72,11 @@ duty_for_temp() { # temp_mc -> per-mille duty (STANDARD policy)
 apply_duty() { # per-mille duty, 36 kHz PWM
     case "$BACKEND" in
     devmem)
-        [ -n "${PWM_PERIOD_REG:-}" ] || return 1
-        period=$((1000000000 / 36000))
-        devmem "$PWM_PERIOD_REG" 32 "$period"
-        devmem "$PWM_DUTY_REG"   32 $((period * $1 / 1000))
-        [ -n "${PWM_ENABLE_REG:-}" ] && devmem "$PWM_ENABLE_REG" 32 1 ;;
+        # vendor encoding (exp 020): 54 MHz clock; period_count=1500 @36 kHz
+        # DUTY reg = (1500*duty/1000)<<4 ; PERIOD reg = (1500-1)<<4 | enable
+        # DUTY first so the fan never runs enabled with a stale 0 duty.
+        devmem "$PWM_DUTY_REG"   32 $(( (1500 * $1 / 1000) << 4 )) || return 1
+        devmem "$PWM_PERIOD_REG" 32 "$PWM_PERIOD_36K" ;;
     sysfs)
         local chip=/sys/class/pwm/pwmchip0
         [ -d "$chip/pwm0" ] || { echo 0 > "$chip/export" 2>/dev/null; }

@@ -126,7 +126,7 @@ pre-lamp requirement.
       (experiment 017): `kernel-dts/yaber-pro-v9.dts` builds to a
       verified `yaber-pro-v9.dtb` (all 17 bootloader carve-outs
       reserved, phoenix SoC nodes confirmed identical to our unit).
-      Steps 3-4 done 2026-12-06 (experiments 018-019): initramfs with fanctl daemon (stock ZYCustom thermal policy); USB stick payload assembled with embedded initramfs. **Phase 5a COMPLETE** — everything further is gated on G1 (UART, docs/UART-PREP.md).
+      Steps 3-4 done 2026-12-06 (experiments 018-019): initramfs with fanctl daemon (stock ZYCustom thermal policy); USB stick payload assembled with embedded initramfs. **Phase 5a COMPLETE**; G4 prerequisite also done 2026-12-06 (experiment 020): hi_pwm/hi_lsadc register map reverse-engineered from the vendor kernel (PWM 0xf8b30000, LSADC 0xf8007000, encodings verified), fanctl devmem backend armed. Everything further is gated on G1 (UART, docs/UART-PREP.md).
 - [ ] Determine whether U-Boot initializes USB storage pre-boot
       (`usb start` support in this build, from Phase 3/4 evidence).
 - [ ] If yes: prepare a USB stick with a kernel + DTB + rootfs built from the
