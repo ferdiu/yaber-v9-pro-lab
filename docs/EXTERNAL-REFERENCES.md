@@ -22,12 +22,17 @@ precedence over anything listed here.
 5. **YABER Pro V9 manual** — documents USB *media playback*, `Local Update`,
    and an HDMI/AV `Boot Source Option`; **no** USB OS boot, no unlocked
    bootloader procedure.
-6. **YABER model-difference declaration (FCC ID 2A4K9-U5)** — manufacturer
-   statement that listed models share the V5 reference PCB layout; a
-   declaration, not verified photos of this unit's board.
+6. **FCC test report 2A4K9-U5 (archived primary source)** —
+   `artifacts/reference/fcc-2A4K9-U5-test-report.pdf` (Anbotek report
+   18220WC20023803, 60 pp.; experiment 013). Pro V9 is in the certified
+   model list; the report states all samples "are the same except the
+   model number" (V5 tested). Confirms BT PCB antenna + Wi-Fi FPC
+   antennas, 50 W input. Its photos are test-setup evidence (proof of
+   measurement, no PCB) — no help for pad location.
 7. **FCC internal photos (U5 reference)** — [fccid.io](https://fccid.io/2A4K9-U5/Internal-Photos/Internal-photos-5709829);
-   unverified for this exact board revision, candidate lead for UART pad
-   location (Phase 4).
+   likely the same test-setup-only shots as the archived report (#6) —
+   no longer a UART-pad lead. Phase 4 pad location rests on the
+   Elektroda thread (#13) plus physical inspection of our board.
 8. **OpenHarmony Hi3751V350 platform support** (found 2026-12-06,
    experiment 004):
    [`device_soc_hisilicon`](https://github.com/openharmony/device_soc_hisilicon)

@@ -88,7 +88,11 @@ below except the last ones is achievable read-only.
 ## Phase 4 — UART access (gated on board documentation)
 
 - [ ] Obtain board photos/schematics of **this exact** revision before
-      connecting anything; never guess pinout or voltage.
+      connecting anything; never guess pinout or voltage. (2026-12-06,
+      experiment 013: FCC test report archived — Pro V9 confirmed
+      identical-in-design to the filed V5/U5 unit; its photos are
+      test-setup evidence with no PCB, so pad location still needs
+      physical inspection.)
 - [ ] Passively sniff `ttyAMA0` during boot (115200 8N1): confirm U-Boot
       banner and whether the prompt can be reached (`bootdelay=0` means
       input must arrive very early, if accepted at all).
