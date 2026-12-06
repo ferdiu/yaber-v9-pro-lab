@@ -101,3 +101,5 @@ move, in `experiments/`:
    /dev/hi_* nodes, vendor daemons, keystone/autofocus, the fan problem
 7. [007 — offline image analysis](experiments/007-offline-image-analysis.md):
    newlink/Rigal ODM layer, motor focus + IMU + camera AF, cmdsrv PWM path
+8. [008 — sibling project + ZYCustom.ini](experiments/008-sibling-project-and-zycustom.md):
+   Whale OS/LT6XX family docs, our fan/motor/NTC thermal spec

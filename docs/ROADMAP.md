@@ -59,8 +59,13 @@ below except the last ones is achievable read-only.
       experiment 005: base platform + GPU + DT public on kernel 5.10;
       display pipeline (`hi_fb`/`hi_pq`/`hi_tde`) is binary-lib-only,
       kernel-side drivers not in the public patch set.
-- [ ] Look for the full HiDPTSmartSDK V2R1 drop (would close the
-      display-driver gap).
+- [~] Look for the full HiDPTSmartSDK V2R1 drop — partially addressed
+      2026-12-06 (experiment 008): SDK build config for our exact silicon
+      variant (hi3751v352F/32-bit/1024M) confirmed to exist via a CSDN build
+      log, but no public source drop found. Sibling-project docs
+      (Vibhav-Aggarwal/hi3751v350-projector) cover the ODM layer
+      (fan/stepper/IMU/thermal/IR) — our own ZYCustom.ini extracted and
+      archived.
 - [x] Inventory projector-control paths — 2026-12-06, experiment 006:
       ~50 `/dev/hi_*` nodes (full MSP surface), keystone is property-driven
       (software PQ op), autofocus via `newlink` ODM services; fan/lamp have

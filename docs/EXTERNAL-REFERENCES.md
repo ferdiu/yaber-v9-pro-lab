@@ -42,3 +42,21 @@ precedence over anything listed here.
    [deviceinfohw.ru](http://www.deviceinfohw.ru/devices/item.php?item=102746):
    independent unit with matching platform/fingerprint family (different
    flash size — 8GTF4R vs this unit's 4FTE4R).
+
+10. **Vibhav-Aggarwal/hi3751v350-projector** —
+    [repo](https://github.com/Vibhav-Aggarwal/hi3751v350-projector)
+    (found 2026-12-06, experiment 008): teardown-grade docs of Whale OS
+    projectors on the same Hi3751V350 + Newlink ODM board family (LT6XX /
+    KJM_LT603_K240; EGate Atom 4X, WIMIUS P62). Same boot chain and access
+    path; different eMMC size (8 GB vs our 4 GiB). Their `ZYCustom.ini`
+    decode and IR code map are directly applicable references.
+11. **Hi3751V352 SDK build commands (CSDN blog)** —
+    [post](https://blog.csdn.net/xiangzi10/article/details/140608281):
+    proves the full HiDPTSmartSDK exists in the wild, with the exact build
+    config for our silicon variant
+    (`hi3751demo_hi3751v352F_android_32bit_1024M_cfg_e1.mak`).
+12. **WiMiUS P63 BADBOX 2.0 analysis** —
+    [builtbyfood/projector-reclaim](https://github.com/builtbyfood/projector-reclaim):
+    same platform family (Kystar firmware, Zeasn launcher); preinstalled
+    ad-fraud malware found on that unit — worth auditing our stock apps
+    against its IoC list if the stock system is ever analyzed further.
