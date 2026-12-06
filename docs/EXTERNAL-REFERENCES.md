@@ -60,3 +60,11 @@ precedence over anything listed here.
     same platform family (Kystar firmware, Zeasn launcher); preinstalled
     ad-fraud malware found on that unit — worth auditing our stock apps
     against its IoC list if the stock system is ever analyzed further.
+
+13. **Elektroda thread: bricked Surewheel SW10 (Hi3751V350)** —
+    [topic4112733](https://www.elektroda.pl/rtvforum/topic4112733.html)
+    (found 2026-12-06): same platform; board silkscreen reads
+    **"NL-5H000-MAIN-V1"** — direct match to our `NL5H00X` product family.
+    Documents: 2 UART pads + USB pads present on board, a factory-desoldered
+    USB connector (suspected flashing port), and a failed-update brick with
+    no working button-combo recovery. Phase 4 evidence + cautionary tale.
