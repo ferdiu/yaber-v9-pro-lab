@@ -79,8 +79,11 @@ below except the last ones is achievable read-only.
 - [x] Understand the stock `Local Update` mechanism — 2026-12-06,
       experiment 011: ODM path is `/vendor/bin/nl_usb_update.sh`, run as
       root at every boot, sourcing `newlink_update.sh` from any USB stick
-      (unsigned root hook — noted, not used). Open sub-item: recovery's
-      `update.zip` signature policy (unpack recovery ramdisk offline).
+      (unsigned root hook — noted, not used). Recovery `update.zip`
+      policy resolved 2026-12-06 (experiment 014): signature
+      **enforced** (RSA-2048, dev-keys build); force-update path scans
+      USB `/dev/block/sda`; recovery also auto-starts adbd and offers a
+      root serial console shell (userdebug).
 - [x] BADBOX 2.0 IoC audit of stock images (sibling P63 unit shipped
       ad-fraud malware) — 2026-12-06, experiment 010: **clean**, no known
       IoCs; `Service2.apk` individually verified benign-looking.
