@@ -61,12 +61,22 @@ below except the last ones is achievable read-only.
       kernel-side drivers not in the public patch set.
 - [ ] Look for the full HiDPTSmartSDK V2R1 drop (would close the
       display-driver gap).
-- [ ] Inventory projector-control paths (light source, fan, keystone,
-      autofocus): sysfs nodes, vendor daemons, ioctl users in stock userspace.
+- [x] Inventory projector-control paths — 2026-12-06, experiment 006:
+      ~50 `/dev/hi_*` nodes (full MSP surface), keystone is property-driven
+      (software PQ op), autofocus via `newlink` ODM services; fan/lamp have
+      no generic kernel interface — driven by `hwsysmanager` via
+      `hi_pwm`/`hi_lsadc` (flagged as the safety-critical item).
+- [ ] Analyze `system`/`vendor` images offline from the backup (daemons,
+      init.rc, pdmparams) — host-side, zero risk.
 - [ ] Understand the stock `Local Update` package format and signature
       checks (analysis only — do not install anything).
-- [ ] Inventory projector-control paths (light source, fan, keystone,
-      autofocus): sysfs nodes, vendor daemons, ioctl users in stock userspace.
+- [x] Inventory projector-control paths — 2026-12-06, experiment 006:
+      ~50 `/dev/hi_*` nodes (full MSP surface), keystone is property-driven
+      (software PQ op), autofocus via `newlink` ODM services; fan/lamp have
+      no generic kernel interface — driven by `hwsysmanager` via
+      `hi_pwm`/`hi_lsadc` (flagged as the safety-critical item).
+- [ ] Analyze `system`/`vendor` images offline from the backup (daemons,
+      init.rc, pdmparams) — host-side, zero risk.
 - [ ] Understand the stock `Local Update` package format and signature
       checks (analysis only — do not install anything).
 

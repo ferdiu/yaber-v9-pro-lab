@@ -97,3 +97,5 @@ move, in `experiments/`:
    empty boot0, slaveboot/ATF, OpenHarmony discovery
 5. [005 — OpenHarmony port evaluation](experiments/005-openharmony-port-evaluation.md):
    what's public for hi3751v350, what's still closed
+6. [006 — projector-control inventory](experiments/006-projector-control-inventory.md):
+   /dev/hi_* nodes, vendor daemons, keystone/autofocus, the fan problem
