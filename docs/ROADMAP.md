@@ -39,15 +39,22 @@ below except the last ones is achievable read-only.
 - [x] Establish the FDT is supplied by the bootloader (not a blob in any
       partition); the sysfs capture is authoritative.
 - [x] Complete the backup to **all** 25 partitions + boot areas, verified.
-- [ ] Store a second copy of the backup set off-machine (user task).
+- [x] Store a second copy of the backup set off-machine (done 2026-12-06).
 
 ## Phase 3 — remaining read-only intel
 
 - [ ] Read eMMC EXT_CSD (which boot area is active, bus config) with a
-      verified `mmc-utils` build — read-only invocation only.
-- [ ] Research the HiSilicon BSP lineage: `HiDPTAndroidV600R001C00SPC070`,
-      `hi3751v350`, kernel `4.9.127_s5`; locate any public source/SDK drops.
-- [ ] Analyze `mmcblk0boot0/1` (preloader/ATF candidates) and `slaveboot`.
+      verified `mmc-utils` build — read-only invocation only. **Blocked:**
+      pushing the binary to the device violates the no-write rule; needs an
+      explicit user exception.
+- [x] Research the HiSilicon BSP lineage — **breakthrough 2026-12-06**
+      (experiment 004): Hi3751V350 is a publicly supported OpenHarmony
+      platform ("HiSpark Phoenix"): public defconfig, kernel patches, build
+      framework, and SoC SDK; `_s5` = HiSilicon S5 platform tag. OpenHarmony
+      targets kernel 5.10 (vendor runs 4.9.127_s5).
+- [x] Analyze `mmcblk0boot0/1` (empty — board boots from user area only) and
+      `slaveboot` (second U-Boot-style bootloader for the companion core),
+      `atf` (ATF-2.0 BL31, HiDPTSmartSDK V2R1) — 2026-12-06, experiment 004.
 - [ ] Inventory projector-control paths (light source, fan, keystone,
       autofocus): sysfs nodes, vendor daemons, ioctl users in stock userspace.
 - [ ] Understand the stock `Local Update` package format and signature

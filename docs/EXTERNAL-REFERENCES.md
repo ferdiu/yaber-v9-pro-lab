@@ -28,3 +28,17 @@ precedence over anything listed here.
 7. **FCC internal photos (U5 reference)** — [fccid.io](https://fccid.io/2A4K9-U5/Internal-Photos/Internal-photos-5709829);
    unverified for this exact board revision, candidate lead for UART pad
    location (Phase 4).
+8. **OpenHarmony Hi3751V350 platform support** (found 2026-12-06,
+   experiment 004):
+   [`device_soc_hisilicon`](https://github.com/openharmony/device_soc_hisilicon)
+   (`hi3751v350/sdk_linux/` — media/GPU libs, headers),
+   [`kernel_linux_config`](https://github.com/openharmony/kernel_linux_config)
+   (hi3751v350 defconfig, `CONFIG_LOCALVERSION="_s5"`),
+   [`kernel_linux_patches`](https://gitee.com/openharmony/kernel_linux_patches)
+   (`hispark_phoenix` board patches),
+   [`kernel_linux_build`](https://github.com/openharmony/kernel_linux_build)
+   (build framework). Targets kernel 5.10; vendor kernel is 4.9.127_s5.
+9. **DeviceInfo HW entry for HiDPTAndroid Hi3751V350** —
+   [deviceinfohw.ru](http://www.deviceinfohw.ru/devices/item.php?item=102746):
+   independent unit with matching platform/fingerprint family (different
+   flash size — 8GTF4R vs this unit's 4FTE4R).
