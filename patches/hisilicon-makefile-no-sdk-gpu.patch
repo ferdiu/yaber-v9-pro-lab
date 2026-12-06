@@ -1,0 +1,18 @@
+# Drop drivers/hisilicon/gpu/ from the kernel build: its Makefile
+# unconditionally includes the HiSilicon SDK's base.mak (not part of the
+# kernel tree) to build the Mali-450 utgard driver. Not needed for
+# headless USB-boot bring-up; revisit when graphics are on the table
+# (mainline `lima` is the alternative).
+--- a/drivers/hisilicon/Makefile
++++ b/drivers/hisilicon/Makefile
+@@ -1,6 +1,8 @@
+ 
+ #obj-y += kapi/ misc/ clk/ flash_stats/  hi_fence/
+ obj-y += clk/
+-obj-y += gpu/
++# gpu/ needs the HiSilicon SDK build system (base.mak); disabled for
++# standalone builds — see patches/hisilicon-makefile-no-sdk-gpu.patch
++#obj-y += gpu/
+ 
+ #obj-$(CONFIG_CMA)			+= cma/
+ #obj-$(CONFIG_TEE)               += tee/

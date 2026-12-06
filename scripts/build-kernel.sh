@@ -49,11 +49,15 @@ cmd_prepare() {
         #  - scripts/Makefile.build     -> cosmetic (-fverbose-asm), ignored
         patch -p1 --fuzz=3 --no-backup-if-mismatch -s < "../../$PATCH" || true
         git apply ../../patches/dma-buf-debugfs-fixup-3.1-release.patch
+        git apply ../../patches/hisilicon-makefile-no-sdk-gpu.patch
         rm -f drivers/dma-buf/dma-buf.c.rej scripts/Makefile.build.rej
         if [ -n "$(find . -name '*.rej' -print -quit)" ]; then
             echo "ERROR: unexpected rejects remain"; find . -name '*.rej'; exit 1
         fi
     fi
+    # OH's dma-buf.c includes "securec.h" from a separate OH repo;
+    # install our minimal shim (see patches/securec-shim.h header comment).
+    cp ../../patches/securec-shim.h drivers/dma-buf/securec.h
     cp "$DEFCONFIG" arch/arm/configs/
     make hispark_phoenix_standard_defconfig
     cd - >/dev/null

@@ -119,6 +119,11 @@ below except the last ones is achievable read-only.
 C (TFTP / chroot fallbacks), decision gates G1–G6, fan-control as a hard
 pre-lamp requirement.
 
+- [x] Phase 5a step 1: standalone 5.10 kernel build — done 2026-12-06
+      (experiment 016): `scripts/build-kernel.sh` produces
+      `artifacts/build/zImage` (5.10_s5) + `hi3751v350.dtb` with two
+      small committed fixup patches. Next: `yaber-pro-v9.dts` (step 2),
+      Buildroot initramfs (step 3).
 - [ ] Determine whether U-Boot initializes USB storage pre-boot
       (`usb start` support in this build, from Phase 3/4 evidence).
 - [ ] If yes: prepare a USB stick with a kernel + DTB + rootfs built from the
