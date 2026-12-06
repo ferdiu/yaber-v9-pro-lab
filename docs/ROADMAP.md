@@ -126,7 +126,7 @@ pre-lamp requirement.
       (experiment 017): `kernel-dts/yaber-pro-v9.dts` builds to a
       verified `yaber-pro-v9.dtb` (all 17 bootloader carve-outs
       reserved, phoenix SoC nodes confirmed identical to our unit).
-      Next: Buildroot initramfs (step 3).
+      Steps 3 done 2026-12-06 (experiment 018): initramfs with fanctl daemon (stock ZYCustom thermal policy, stub backend until G4 register harvest). Next: USB stick image generator (step 4).
 - [ ] Determine whether U-Boot initializes USB storage pre-boot
       (`usb start` support in this build, from Phase 3/4 evidence).
 - [ ] If yes: prepare a USB stick with a kernel + DTB + rootfs built from the

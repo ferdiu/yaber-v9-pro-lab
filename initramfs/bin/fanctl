@@ -1,0 +1,99 @@
+#!/bin/sh
+# fanctl — YABER Pro V9 fan/thermal daemon for the USB-boot lab kernel.
+#
+# Implements the stock ZYCustom.ini thermal policy (STANDARD curve):
+#   thresholds (milli-°C): 60000 62000 64000 66000 68000 70000
+#   duty (per-mille)     :   375   475   575   775   975  1000
+#   warning 75000, emergency 80000 -> 100% + console alarm.
+# NTC (ZL103SAF): ln R = ln a + B/T, B=3345.646939, ln a=-8.964791936
+#   LSADC channel 1, Vref=3.3 V, divider R=4.7 kOhm.
+#
+# Backends (selected in /etc/fanregs.conf, default "stub"):
+#   stub   — logs decisions, drives nothing (safe default pre-G4)
+#   devmem — pokes registers via busybox devmem using addresses in
+#            /etc/fanregs.conf (PWM_*/LSADC_*), filled after the
+#            hwsysmanager reverse-engineering step (gate G4)
+#   sysfs  — uses /sys/class/pwm + /sys/class/hwmon if a future kernel
+#            port exposes them
+#
+# The lamp is NEVER touched by this daemon.
+
+CONF=/etc/fanregs.conf
+BACKEND=stub
+[ -f "$CONF" ] && . "$CONF"
+
+log() { echo "[fanctl] $*"; }
+
+read_temp_mc() {  # returns milli-°C on stdout, or empty on failure
+    case "$BACKEND" in
+    devmem)
+        [ -n "${LSADC_REG:-}" ] || return 1
+        raw=$(devmem "$LSADC_REG" 32 2>/dev/null) || return 1
+        awk -v raw="$raw" -v vmax="${LSADC_MAX:-4095}" '
+        BEGIN{
+            v  = raw/vmax*3.3;                 # LSADC voltage
+            if (v<=0.001 || v>=3.299) exit 1;  # open/short -> fail
+            r  = 4.7*v/(3.3-v);                # NTC resistance (kOhm)
+            t  = 3345.646939/(log(r)-(-8.964791936)) - 273.15;
+            printf "%d", t*1000;
+        }' ;;
+    sysfs)
+        for f in /sys/class/hwmon/hwmon*/temp1_input; do
+            [ -r "$f" ] && { cat "$f"; return; }
+        done; return 1 ;;
+    *) echo 25000 ;;  # stub: fixed plausible ambient
+    esac
+}
+
+duty_for_temp() { # temp_mc -> per-mille duty (STANDARD policy)
+    awk -v t="$1" 'BEGIN{
+        n=split("60000 62000 64000 66000 68000 70000",th," ");
+        split("375 475 575 775 975 1000",sp," ");
+        # paired semantics: speed[i] applies when temp >= threshold[i];
+        # below threshold[1] the minimum speed (also sp[1]) applies.
+        d=sp[1];
+        for(i=2;i<=n;i++) if(t>=th[i]) d=sp[i];
+        if(t>=80000) d=1000;
+        print d?d:1000;   # fail-safe: full speed
+    }'
+}
+
+apply_duty() { # per-mille duty, 36 kHz PWM
+    case "$BACKEND" in
+    devmem)
+        [ -n "${PWM_PERIOD_REG:-}" ] || return 1
+        period=$((1000000000 / 36000))
+        devmem "$PWM_PERIOD_REG" 32 "$period"
+        devmem "$PWM_DUTY_REG"   32 $((period * $1 / 1000))
+        [ -n "${PWM_ENABLE_REG:-}" ] && devmem "$PWM_ENABLE_REG" 32 1 ;;
+    sysfs)
+        local chip=/sys/class/pwm/pwmchip0
+        [ -d "$chip/pwm0" ] || { echo 0 > "$chip/export" 2>/dev/null; }
+        echo 27778 > "$chip/pwm0/period" 2>/dev/null
+        echo $((27778 * $1 / 1000)) > "$chip/pwm0/duty_cycle" 2>/dev/null
+        echo 1 > "$chip/pwm0/enable" 2>/dev/null ;;
+    *) : ;;  # stub: no-op
+    esac
+}
+
+case "${1:-}" in
+daemon)
+    log "starting (backend=$BACKEND)"
+    while :; do
+        t=$(read_temp_mc)
+        if [ -z "$t" ]; then
+            log "ERROR: temperature read failed — forcing 100%"
+            apply_duty 1000
+        else
+            d=$(duty_for_temp "$t")
+            [ "$t" -ge 80000 ] && log "EMERGENCY: ${t} mC — full speed"
+            [ "$t" -ge 75000 ] && log "WARNING: ${t} mC"
+            apply_duty "$d"
+            [ "$BACKEND" = stub ] && log "stub: temp=${t}mC duty=${d}/1000"
+        fi
+        sleep 5
+    done ;;
+temp) read_temp_mc; echo ;;
+duty) duty_for_temp "${2:-25000}" ;;
+*) echo "usage: fanctl {daemon|temp|duty <milli-C>}" ;;
+esac
