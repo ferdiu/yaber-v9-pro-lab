@@ -80,7 +80,11 @@ a wrong address just hangs, no writes involved).
 - **BL31 is already resident at 0x11000000** in the running system —
   the first live test can skip loading ATF entirely and pass
   0x11000000 as addr1.
-- Live test recipe (stock-first): `fatload usb 0:1 0x10008000
-  zImage-stock` + `fatload usb 0:1 0x16000000 fdt.dtb` (free RAM,
-  below the 0x16dd6000 reserve), then `bootatf32 0x11000000
-  0x10008000 0x16000000`.
+- Live test recipe (stock-first): the stock kernel in `boot.img` is a
+  **uImage** (load/entry **0x02000000**, 64-byte header stripped by
+  `scripts/prepare-usb-test-payload.sh`; raw zImage magic verified).
+  `fatload usb 0:1 0x02000000 zImage-stock` + `fatload usb 0:1
+  0x16000000 fdt.dtb` (free RAM, below the 0x16dd6000 reserve), then
+  `bootatf32 0x11000000 0x02000000 0x16000000`. Fallback if the
+  resident BL31 can't be re-entered: `fatload usb 0:1 0x11000000
+  atf-payload.bin` first.

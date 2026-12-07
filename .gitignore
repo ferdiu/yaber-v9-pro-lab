@@ -12,6 +12,9 @@ raw/
 # Kernel build outputs (reproducible via scripts/build-kernel.sh)
 artifacts/build/
 
+# RAM-boot test payload (reproducible via scripts/prepare-usb-test-payload.sh)
+artifacts/usb-test-payload/
+
 # Local UART session logs (see scripts/uart-console.sh) — raw captures
 # may contain device-specific data; sanitize before archiving into
 # artifacts/captures/.
