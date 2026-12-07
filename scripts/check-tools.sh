@@ -23,6 +23,15 @@ for tool in make gcc bc bison flex openssl arm-linux-gnu-gcc; do
     fi
 done
 
+# Serial terminal (Phase 4 UART; either picocom or minicom is fine)
+if command -v picocom >/dev/null 2>&1; then
+    printf '%-14s %s\n' picocom OK
+elif command -v minicom >/dev/null 2>&1; then
+    printf '%-14s %s\n' minicom OK
+else
+    printf '%-14s %s\n' picocom "MISSING (UART only; minicom also acceptable)"
+fi
+
 if [ "$missing" -eq 1 ]; then
     echo
     echo "Install the missing tools before using the other scripts."

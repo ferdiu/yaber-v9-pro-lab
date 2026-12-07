@@ -43,8 +43,9 @@ unknown. That is what the physical inspection is for.
 - [ ] Good lighting + phone camera (document everything **before**
       touching).
 - [ ] ESD wrist strap / at least discharge discipline.
-- [ ] `picocom` or `minicom` on the PC; `./scripts/check-tools.sh`
-      extended to verify one exists.
+- [x] `picocom` or `minicom` on the PC; `./scripts/check-tools.sh`
+      extended to verify one exists. (done 2026-12-07: picocom present,
+      check-tools verifies picocom/minicom)
 - [ ] Spare USB power meter (optional, to watch current during first
       power-on with cover off).
 
