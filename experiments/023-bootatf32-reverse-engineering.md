@@ -64,7 +64,29 @@ address and whether `bootatf_normalize` handles the SDK_VER! header
 (continue disassembly around file 0x4ef99 reference, or probe live —
 a wrong address just hangs, no writes involved).
 
-## Resolution (same day, continued analysis)
+## ~~Resolution~~ — SUPERSEDED (wrong; see experiment 024 follow-up)
+
+> **Correction (2026-12-07, later the same day):** the conclusion below
+> is WRONG and caused two hung boot attempts (experiment 024). Full
+> reverse-engineering of the hardcoded boot path (`auto_load` @
+> 0x10c0f3f8) proved:
+> - BL31 = `atf.img[0x200 : 0x200+len]` (SDK_VER! header carries
+>   len=u64@+8=0x9848, off=u64@+16=0x200), loaded and entered at
+>   **0x17D00000** — the `/memreserve/ 0x17d00000 0x200000` entry in the
+>   running FDT is added by the booter itself, proving the address.
+> - The {1, 0x63000, 0x1000, 0x11000000} table at file 0x1fe0 has **no
+>   code references** — bootrom-level metadata, never used by U-Boot.
+>   The "0x11008xxx pointers" in atf.img were AArch64 `add`-immediate
+>   instruction encodings (0x11xxxxxx), misread as pointers.
+> - The kernel is loaded as the **complete uImage** at **0x00080000**;
+>   the booter enters at addr+0x40 (skipping the 64-byte header).
+> - The FDT passed to the kernel is the **dtbo partition payload**
+>   (`dtbo.img[0x200:+len]`, pristine) at **0x0A000000**, patched in
+>   place with the memreserves — not the sysfs-captured fdt.dtb.
+> The corrected live recipe is in experiment 024 and
+> `scripts/prepare-usb-test-payload.sh`.
+
+<details><summary>Original (incorrect) resolution, kept for the record</summary>
 
 - `bootatf_normalize` is merely the internal name of the `bootatf`
   body (printed in usage errors) — no header stripping happens; the
@@ -80,11 +102,9 @@ a wrong address just hangs, no writes involved).
 - **BL31 is already resident at 0x11000000** in the running system —
   the first live test can skip loading ATF entirely and pass
   0x11000000 as addr1.
-- Live test recipe (stock-first): the stock kernel in `boot.img` is a
-  **uImage** (load/entry **0x02000000**, 64-byte header stripped by
-  `scripts/prepare-usb-test-payload.sh`; raw zImage magic verified).
-  `fatload usb 0:1 0x02000000 zImage-stock` + `fatload usb 0:1
-  0x16000000 fdt.dtb` (free RAM, below the 0x16dd6000 reserve), then
-  `bootatf32 0x11000000 0x02000000 0x16000000`. Fallback if the
-  resident BL31 can't be re-entered: `fatload usb 0:1 0x11000000
-  atf-payload.bin` first.
+- Live test recipe (stock-first): `fatload usb 0:1 0x10008000
+  zImage-stock` + `fatload usb 0:1 0x16000000 fdt.dtb` (free RAM,
+  below the 0x16dd6000 reserve), then `bootatf32 0x11000000
+  0x10080000 0x16000000`.
+
+</details>
