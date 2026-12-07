@@ -100,12 +100,16 @@ below except the last ones is achievable read-only.
 
 **Procedure documented: [docs/UART-PREP.md](UART-PREP.md)** (2026-12-06)
 
-- [ ] Obtain board photos/schematics of **this exact** revision before
+- [x] Obtain board photos/schematics of **this exact** revision before
       connecting anything; never guess pinout or voltage. (2026-12-06,
       experiment 013: FCC test report archived — Pro V9 confirmed
       identical-in-design to the filed V5/U5 unit; its photos are
       test-setup evidence with no PCB, so pad location still needs
-      physical inspection.)
+      physical inspection.) **2026-12-07, experiment 021: board opened;
+      actual silkscreen is `NL-5H045-MAIN` (sibling was `NL-5H000-MAIN-V1`
+      — layout claims do not transfer). UART header found, silkscreen-
+      labeled TX/RX/GND, 3.3 V logic verified by measurement (3.31 V
+      idle on TX). Photos taken, pending user review before commit.**
 - [ ] Passively sniff `ttyAMA0` during boot (115200 8N1): confirm U-Boot
       banner and whether the prompt can be reached (`bootdelay=0` means
       input must arrive very early, if accepted at all).

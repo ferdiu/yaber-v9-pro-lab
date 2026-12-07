@@ -20,7 +20,8 @@ the *how*; the roadmap tracks the *done*.
 
 | Fact | Source |
 |---|---|
-| Board family silkscreen `NL-5H000-MAIN-V1`; **2 UART pads + USB pads present** on board | Elektroda thread (ref #13) |
+| Board family silkscreen `NL-5H000-MAIN-V1` (sibling unit); **our board is `NL-5H045-MAIN`** — sibling layout claims do not transfer | Elektroda thread (ref #13); experiment 021 |
+| Our UART header: 3 pads labeled **TX / RX / GND**, midway between the two HDMI ports; 3.3 V logic verified (3.31 V idle on TX) | experiment 021 |
 | U-Boot env has `stdin=serial`, `bootdelay=0` | experiment 012 |
 | Boot log goes to `ttyAMA0`, **115200 8N1** (HiSilicon standard; to be confirmed on sniff) | experiment 001 cmdline |
 | Recovery ramdisk spawns `busybox sh` as **root on `console`** | experiment 014 |
@@ -50,8 +51,9 @@ unknown. That is what the physical inspection is for.
 ## 3. Physical inspection procedure (device off, unplugged)
 
 1. Photograph the full board both sides before any contact.
-2. Locate the silkscreen; confirm `NL-5H000-MAIN-V1` or record the
-   actual revision string.
+2. Locate the silkscreen; confirm the revision string (ours:
+   `NL-5H045-MAIN`; the Elektroda sibling was `NL-5H000-MAIN-V1` —
+   do not assume layout carries over).
 3. Find candidate UART pads: typically 2–4 through-hole pads in a row,
    often near the SoC, sometimes labelled `TX`/`RX`/`GND`/`UART`.
 4. **Identify pins with the multimeter, never by assumption:**
