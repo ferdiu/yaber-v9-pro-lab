@@ -110,11 +110,17 @@ below except the last ones is achievable read-only.
       — layout claims do not transfer). UART header found, silkscreen-
       labeled TX/RX/GND, 3.3 V logic verified by measurement (3.31 V
       idle on TX). Photos taken, pending user review before commit.**
-- [ ] Passively sniff `ttyAMA0` during boot (115200 8N1): confirm U-Boot
+- [x] Passively sniff `ttyAMA0` during boot (115200 8N1): confirm U-Boot
       banner and whether the prompt can be reached (`bootdelay=0` means
-      input must arrive very early, if accepted at all).
-- [ ] Document U-Boot's command set (`help`), especially `usb`, `fatload`,
-      `bootm`, `env` handling — **reading only**.
+      input must arrive very early, if accepted at all). (2026-12-07,
+      experiment 022: clean capture; Ctrl+C from power-on reaches the
+      `fastboot#` prompt.)
+- [x] Document U-Boot's command set (`help`), especially `usb`, `fatload`,
+      `bootm`, `env` handling — **reading only**. (2026-12-07,
+      experiment 022: `usb`/`fatload`/`ext4load`/`bootatf32`/`tftpboot`
+      present; no `bootcmd` in env — boot sequence is hardcoded.)
+- [ ] Confirm the recovery serial root shell (experiment 014 predicted
+      it; not yet exercised over UART).
 
 ## Phase 5 — USB boot feasibility (the goal)
 
@@ -131,8 +137,11 @@ pre-lamp requirement.
       verified `yaber-pro-v9.dtb` (all 17 bootloader carve-outs
       reserved, phoenix SoC nodes confirmed identical to our unit).
       Steps 3-4 done 2026-12-06 (experiments 018-019): initramfs with fanctl daemon (stock ZYCustom thermal policy); USB stick payload assembled with embedded initramfs. **Phase 5a COMPLETE**; G4 prerequisite also done 2026-12-06 (experiment 020): hi_pwm/hi_lsadc register map reverse-engineered from the vendor kernel (PWM 0xf8b30000, LSADC 0xf8007000, encodings verified), fanctl devmem backend armed. Everything further is gated on G1 (UART, docs/UART-PREP.md).
-- [ ] Determine whether U-Boot initializes USB storage pre-boot
+- [x] Determine whether U-Boot initializes USB storage pre-boot
       (`usb start` support in this build, from Phase 3/4 evidence).
+      (2026-12-07, experiment 022: **yes** — `usb start`, `fatload`,
+      `ext4load` all present; FAT32 stick readable. GPT partition
+      tables unsupported: stick must be MBR + FAT32.)
 - [ ] If yes: prepare a USB stick with a kernel + DTB + rootfs built from the
       captured artifacts (stock kernel first, vendor modules stay out).
 - [ ] First boot attempt loads everything into RAM over UART/USB and never

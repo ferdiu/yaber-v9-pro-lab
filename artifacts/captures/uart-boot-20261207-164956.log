@@ -1,0 +1,120 @@
+
+
+System startup
+
+
+version:U-Boot 2019.07 (Sep 02 2023 - 11:18:39 +0800)
+
+TLB ADDR:0xe000000
+Build Date:    Sep  2 2023, 11:18:55
+CPU:           Hi3751v352F 
+Boot Media:    eMMC
+
+gd:10bfff50,DRAM addr:0x0,size:0x40000000,actual size:0x40000000
+1 GiB
+DRAM actual size:1 GiB
+WARNING: Caches not enabled
+board_init,41
+MMC:   hisi-sdhci: 0
+
+EMMC/MMC/SD controller initialization.
+current clock: 400000Hz, host selected_mode: 0x0
+current clock: 52000000Hz, host selected_mode: 0x4
+current clock: 120000000Hz, host selected_mode: 0xd
+MMC/SD Card:
+    MID:         0x15
+    Read Block:  512 Bytes
+    Write Block: 512 Bytes
+    Chip Size:   3728M Bytes (High Capacity)
+    Name:        "4FTE4"
+    Chip Type:   MMC
+    Version:     5.1
+    Speed:       120000000Hz
+    Bus Width:   8bit
+    Mode:        HS400ES
+env_mmc_set_offset m_offset 0x800000, b_offset 0x0
+Loading Environment from MMC... OK
+Net:   
+
+
+Slave boot startup
+
+
+version:U-Boot 2019.07 (Sep 02 2023 - 11:19:10 +0800)
+
+TLB ADDR:0x10e00000
+Build Date:    Sep  2 2023, 11:19:27
+CPU:           Hi3751v352F 
+Boot Media:    eMMC
+
+gd:13ffff50,DRAM addr:0x0,size:0x40000000,actual size:0x40000000
+1 GiB
+DRAM actual size:1 GiB
+WARNING: Caches not enabled
+board_init,41
+
+The DDR memory layout:
+      page table: 0x10e00000 - 0x11200000  4 MiB
+           stack: 0x11200000 - 0x11600000  4 MiB
+           .text: 0x14000000 - 0x1406f070  444.1 KiB
+            data: 0x1406f070 - 0x140e26d4  461.6 KiB
+init_sequence_r done!
+Loading Environment from MAILBOX... keyvalue = 255
+OK
+set LOG level 3 
+ERR: Tcon didn't burn or is broken ![cpu1][59ms]panel_drv_get_image_info[645]NOTICE: parse panel_img
+[cpu1][66ms]hi_drv_panel_init[1357]NOTICE: PANEL start power_on:
+ERR: Tcon didn't burn or is broken !ERR: Tcon didn't burn or is broken ![cpu1][75ms]hi_drv_pdm_get_tcon_param[2113]NOTICE: it is not tcon mode now !
+HPLL clk=811814400, int_part=0x2087, minor_part=0x124d6a16 
+HPLL set new mode
+vo_hd_tv_cksel=5
+ERR: Tcon didn't burn or is broken !
+SDK_VERSION: [HiDPTAndroidV600R001C00SPC070CP005]
+CUSTOM func[hi_drv_custom_board_init] line[644] :--board name is:HI3751V350_DEMO_BOARD, power on optimize: TRUE
+CUSTOM func[custom_get_projectid] line[258] :Project Id: 384 
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO7_4 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_1 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO20_6 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_1 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_5 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_7 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_6 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_5 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO7_0 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_3 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO7_7 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO8_0 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO8_2 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO2_6 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO5_5 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_7 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO6_2 to 1
+CUSTOM func[custom_get_faninfo] line[240] :FAN info:  fan0(freq=36000, duty=570) fan1(freq=0, duty=0)
+CUSTOM func[custom_set_pwm] line[350] :INFO: call pwm_set_enable . pwmNo(0x2) freq(36000) duty(570) inv(1)
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_5 to 0
+CUSTOM func[hi_drv_custom_board_init] line[656] :--board name is:HI3751V350_DEMO_BOARD, power on optimize: TRUE
+[cpu1][285ms]panel_drv_set_intf_power[826]NOTICE: timing first
+panel_index: 90:
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO5_7 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO7_1 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO1_6 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO1_7 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO0_2 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_0 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO8_1 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO0_6 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO2_0 to 1
+panel_init: no need send data
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_0 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO0_2 to 1
+       scanning usb for storage devices... 0 Storage Device(s) found
+NOTICE:  BL31: v2.0(release):8eb3196-dirty
+NOTICE:  BL31: Built : 11:32:24, Sep  2 2023
+Uncompressing Linux... done, booting the kernel.
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_7 to 1
+CUSTOM func[custom_pull_gpio_demo] line[459] :INFO: pull wifi power on delay: <4077 ms.>
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_7 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_7 to 1
+Try to enter wfi
+console:/ $ 
+143|console:/ $ þ

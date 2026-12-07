@@ -1,0 +1,717 @@
+
+_ir key: 0xf40bf708
+
+_power on!
+====== [wake up by IR] ======
+i2c pull up enable
+suspend last 24s
+====== [ARM power on] ======
+
+
+System startup
+
+
+version:U-Boot 2019.07 (Sep 02 2023 - 11:18:39 +0800)
+
+TLB ADDR:0xe000000
+Build Date:    Sep  2 2023, 11:18:55
+CPU:           Hi3751v352F 
+Boot Media:    eMMC
+
+gd:10bfff50,DRAM addr:0x0,size:0x40000000,actual size:0x40000000
+1 GiB
+DRAM actual size:1 GiB
+WARNING: Caches not enabled
+board_init,41
+MMC:   hisi-sdhci: 0
+
+EMMC/MMC/SD controller initialization.
+current clock: 400000Hz, host selected_mode: 0x0
+current clock: 52000000Hz, host selected_mode: 0x4
+current clock: 120000000Hz, host selected_mode: 0xd
+MMC/SD Card:
+    MID:         0x15
+    Read Block:  512 Bytes
+    Write Block: 512 Bytes
+    Chip Size:   3728M Bytes (High Capacity)
+    Name:        "4FTE4"
+    Chip Type:   MMC
+    Version:     5.1
+    Speed:       120000000Hz
+    Bus Width:   8bit
+    Mode:        HS400ES
+env_mmc_set_offset m_offset 0x800000, b_offset 0x0
+Loading Environment from MMC... OK
+Net:   
+
+
+Slave boot startup
+
+
+version:U-Boot 2019.07 (Sep 02 2023 - 11:19:10 +0800)
+
+TLB ADDR:0x10e00000
+Build Date:    Sep  2 2023, 11:19:27
+CPU:           Hi3751v352F 
+Boot Media:    eMMC
+
+gd:13ffff50,DRAM addr:0x0,size:0x40000000,actual size:0x40000000
+1 GiB
+DRAM actual size:1 GiB
+WARNING: Caches not enabled
+board_init,41
+
+The DDR memory layout:
+      page table: 0x10e00000 - 0x11200000  4 MiB
+           stack: 0x11200000 - 0x11600000  4 MiB
+           .text: 0x14000000 - 0x1406f070  444.1 KiB
+            data: 0x1406f070 - 0x140e26d4  461.6 KiB
+init_sequence_r done!
+Loading Environment from MAILBOX... keyvalue = 255
+OK
+set LOG level 3 
+ERR: Tcon didn't burn or is broken ![cpu1][59ms]panel_drv_get_image_info[645]NOTICE: parse panel_img
+[cpu1][66ms]hi_drv_panel_init[1357]NOTICE: PANEL start power_on:
+ERR: Tcon didn't burn or is broken !ERR: Tcon didn't burn or is broken ![cpu1][75ms]hi_drv_pdm_get_tcon_param[2113]NOTICE: it is not tcon mode now !
+HPLL clk=811814400, int_part=0x2087, minor_part=0x124d6a16 
+HPLL set new mode
+vo_hd_tv_cksel=5
+ERR: Tcon didn't burn or is broken !
+SDK_VERSION: [HiDPTAndroidV600R001C00SPC070CP005]
+CUSTOM func[hi_drv_custom_board_init] line[644] :--board name is:HI3751V350_DEMO_BOARD, power on optimize: TRUE
+CUSTOM func[custom_get_projectid] line[258] :Project Id: 384 
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO7_4 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_1 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO20_6 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_1 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_5 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_7 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_6 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_5 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO7_0 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_3 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO7_7 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO8_0 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO8_2 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO2_6 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO5_5 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_7 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO6_2 to 1
+CUSTOM func[custom_get_faninfo] line[240] :FAN info:  fan0(freq=36000, duty=570) fan1(freq=0, duty=0)
+CUSTOM func[custom_set_pwm] line[350] :INFO: call pwm_set_enable . pwmNo(0x2) freq(36000) duty(570) inv(1)
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_5 to 0
+CUSTOM func[hi_drv_custom_board_init] line[656] :--board name is:HI3751V350_DEMO_BOARD, power on optimize: TRUE
+[cpu1][285ms]panel_drv_set_intf_power[826]NOTICE: timing first
+panel_index: 90:
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO5_7 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO7_1 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO1_6 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO1_7 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO0_2 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_0 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO8_1 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO0_6 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO2_0 to 1
+panel_init: no need send data
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_0 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO0_2 to 1
+       scanning usb for storage devices... 0 Storage Device(s) found
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_7 to 1
+CUSTOM func[custom_pull_gpio_demo] line[459] :INFO: pull wifi power on delay: <4077 ms.>
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_7 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_7 to 1
+Try to enter wfi
+help
+?         - alias for 'help'
+base      - print or set address offset
+bdinfo    - print Board Info structure
+bootatf   - boot atf ,kernel and secureos from memory
+bootatf32 - boot atf ,kernel[32bit] and secureos from memory
+bootp     - boot image via network using BOOTP/TFTP protocol
+cmp       - memory compare
+cp        - memory copy
+crc32     - checksum calculation
+cu        - do loader USB mandatory upgrade
+ddr       - ddr training function
+editenv   - edit environment variable
+env       - environment handling commands
+ext4load  - load binary file from a Ext4 filesystem
+ext4ls    - list files in a directory (default /)
+ext4size  - determine a file's size
+fatinfo   - print information about filesystem
+fatload   - load binary file from a dos filesystem
+fatls     - list files in a directory (default /)
+fatmkdir  - create a directory
+fatrm     - delete a file
+fatsize   - determine a file's size
+fatwrite  - write file into a dos filesystem
+getinfo   - print hardware information
+go        - start application at address 'addr'
+gzwrite   - unzip and write memory to block device
+help      - print command description/usage
+i2c_read  - I2C Read, please be careful !!!
+i2c_write - I2C Write, please be careful !!!
+loadb     - load binary file over serial line (kermit mode)
+loader_upgrade- do loader USB mandatory upgrade
+loadsos   - load secure os at address <addr>
+loadx     - load binary file over serial line (xmodem mode)
+loady     - load binary file over serial line (ymodem mode)
+loop      - infinite loop on address range
+md        - memory display
+mii       - MII utility commands
+mm        - memory modify (auto-incrementing address)
+mmc       - MMC sub system
+mmcinfo   - display MMC info
+mw        - memory write (fill)
+nm        - memory modify (constant address)
+otpreadall- read otp ,for example otpreadall 
+otpwrite  - write otp ,for example otpwrite adddress value 
+ping      - send ICMP ECHO_REQUEST to network host
+printenv  - print environment variables
+reset     - Perform RESET of the CPU
+run       - run commands in an environment variable
+saveenv   - save environment variables to persistent storage
+setenv    - set environment variables
+sleep     - delay execution for some time
+standby   - test standby 
+start_slaveboot- slaveboot debug
+tftp      - tftp	- download or upload image via network using TFTP protocol
+tftpboot  - boot image via network using TFTP protocol
+tftpput   - TFTP put command, for uploading files to a server
+timershow - timer_show start
+unzip     - unzip a memory region
+usb       - USB sub-system
+usbboot   - boot from USB device
+version   - print monitor, compiler and linker version
+fastboot# version
+version:U-Boot 2019.07 (Sep 02 2023 - 11:18:39 +0800)
+
+arm-hi100-linux-gcc (gcc-linaro-7.4-2019.02 glibc-2.30 czyong Thu Jan 9 19:34:00 CST 2020) 7.4.1 20181213
+GNU ld (gcc-linaro-7.4-2019.02 glibc-2.30 czyong Thu Jan 9 19:34:00 CST 2020) 2.33.1
+fastboot# bdinfo
+arch_number = 0x00001f40
+boot_params = 0x0e000100
+DRAM bank   = 0x00000000
+-> start    = 0x00000000
+-> size     = 0x40000000
+eth0name    = up
+ethaddr     = XX:XX:XX:XX:XX:XX (redacted)
+current eth = up
+ip_addr     = 192.168.1.10
+baudrate    = 115200 bps
+TLB addr    = 0x0e000000
+relocaddr   = 0x10c00000
+reloc off   = 0x00000000
+irq_sp      = 0x0ebefed0
+sp start    = 0x0eaefec0
+fastboot# printenv
+baudrate=115200
+bootargs=androidboot.hardware=bigfish selinux=1 androidboot.selinux=permissive androidboot.serialno=0123456789 firmware_class.path=/vendor/firmware/ console=ttyAMA0,115200 loglevel=3 no_console_suspend blkdevparts=mmcblk0:8M(fastboot),1M(bootargs),1M(bootargsbak),2M(slaveboot),40M(recovery),8M(panelparam),2M(deviceinfo),40M(logo),40M(boot),1M(dtbo),2M(atf),8M(trustedcore),10M(securestore),1M(versioninfo),1M(misc),1M(bootmusic),1M(bootmusicsec),1M(tconparam),1M(demura),1226M(system)ro,200M(vendor)ro,50M(atv),20M(log),100M(cache),-(userdata) skip_initramfs init=/init root=/dev/mmcblk0p20 rootwait mtdparts=hi_sfc:-(hi_sfc) pci=nomsi mmz=ddr,0,0,8M vmalloc=400M irqflood=20000 cgroup.memory=nokmem swapaccount=0 rootdelay=2 block.events_dfl_poll_msecs=2000 mem=1024M androidboot.mem.size=1024M hilog=on androidboot.projectid=384
+bootdelay=0
+bootfile=uImage
+debugstatus=1
+ethact=up
+ethaddr=XX:XX:XX:XX:XX:XX (redacted)
+flashArgs=bootargs=64K,panelparam=512K,deviceinfo=2M,logo=512K,tconparam=1536K
+gmac_debug=0
+ipaddr=192.168.1.10
+mem_1G=mem=1024M androidboot.mem.size=1024M
+mem_2G=mem=2048M androidboot.mem.size=2048M
+mem_512M=mem=512M androidboot.mem.size=512M
+netmask=255.255.255.0
+phyaddr=3,1
+phygpio=none,none
+phyintf=mii,rgmii
+phymdio=0,1
+recoverybootargs=androidboot.hardware=bigfish selinux=1 androidboot.selinux=permissive firmware_class.path=/vendor/firmware/ console=ttyAMA0,115200 loglevel=7 no_console_suspend blkdevparts=mmcblk0:8M(fastboot),1M(bootargs),1M(bootargsbak),2M(slaveboot),40M(recovery),8M(panelparam),2M(deviceinfo),40M(logo),40M(boot),1M(dtbo),2M(atf),8M(trustedcore),10M(securestore),1M(versioninfo),1M(misc),1M(bootmusic),1M(bootmusicsec),1M(tconparam),1M(demura),1226M(system),200M(vendor),50M(atv),20M(log),100M(cache),-(userdata) mmz=ddr,0,0,8M init=/init mtdparts=hi_sfc:-(hi_sfc) pci=nomsi mmz=ddr,0,0,8M vmalloc=400M mem=1024M androidboot.mem.size=1024M
+reserveMemArgs=tconparam=1M,panelparam=512K,gfx_zme_coef=384,VDP_STT=1792,SR_ZME_COEF=7488,ampinfo=8,GRAPHIC_HIFB_HD=8100K
+serverip=192.168.1.1
+stderr=serial
+stdin=serial
+stdout=serial
+ver=version:U-Boot 2019.07 (Sep 02 2023 - 11:18:39 +0800)
+
+Environment size: 2142/65532 bytes
+fastboot# getinfo
+getinfo - print hardware information
+
+Usage:
+getinfo bootmode - get start memeory type e.g. nand/spi etc
+getinfo nand - get nand flash information
+getinfo spi - get spi flash information
+getinfo version - get system version
+getinfo ddrfree - get free ddr baseaddr/size
+
+getinfo - print hardware information
+
+Usage:
+getinfo bootmode - get start memeory type e.g. nand/spi etc
+getinfo nand - get nand flash information
+getinfo spi - get spi flash information
+getinfo version - get system version
+getinfo ddrfree - get free ddr baseaddr/size
+
+fastboot# mmcinfo
+Device: hisi-sdhci
+Manufacturer ID: 15
+OEM: 100
+Name: 4FTE4 
+Bus Speed: 120000000
+Mode: HS400 Enhanced Strobe (200MHz)
+Rd Block Len: 512
+MMC version 5.1
+High Capacity: Yes
+Capacity: 3909091328
+Bus Width: 8-bit DDR
+Erase Group Size: 512 KiB
+HC WP Group Size: 8 MiB
+User Capacity: 3.6 GiB WRREL
+Boot Capacity: 4 MiB ENH
+RPMB Capacity: 512 KiB ENH
+fastboot# usb
+  usb usbboot
+fastboot# usb
+  usb usbboot
+fastboot# usbstar         usbst  s  start
+hiusb usb phy release
+starting USB...
+USB0:   hiusb usb phy init
+hiusb phy0_rg_pll_lock:1
+hiusb read otp trim: 0xf
+USB EHCI 1.00
+scanning bus 0 for devices... 5 USB Device(s) found
+       scanning usb for storage devices... 1 Storage Device(s) found
+fastboot# usb info
+1: Hub,  USB Revision 2.0
+ - u-boot EHCI Host Controller 
+ - Class: Hub
+ - PacketSize: 64  Configurations: 1
+ - Vendor: 0x0000  Product 0x0000 Version 1.0
+   Configuration: 1
+   - Interfaces: 1 Self Powered 0mA
+     Interface: 0
+     - Alternate Setting 0, Endpoints: 1
+     - Class Hub
+     - Endpoint 1 In Interrupt MaxPacket 8 Interval 255ms
+
+2: Vendor specific,  USB Revision 2.0
+ - aicsemi AIC Wlan 20190227
+ - Class: (from Interface) Vendor specific
+ - PacketSize: 64  Configurations: 1
+ - Vendor: 0xa69c  Product 0x8800 Version 1.0
+   Configuration: 1
+   - Interfaces: 1 Bus Powered Remote Wakeup 500mA
+     Interface: 0
+     - Alternate Setting 0, Endpoints: 2
+     - Class Vendor specific
+     - Endpoint 1 Out Bulk MaxPacket 512
+     - Endpoint 2 In Bulk MaxPacket 512
+
+3: Hub,  USB Revision 2.0
+ -  USB2.0 Hub 
+ - Class: Hub
+ - PacketSize: 64  Configurations: 1
+ - Vendor: 0x05e3  Product 0x0608 Version 97.144
+   Configuration: 1
+   - Interfaces: 1 Self Powered Remote Wakeup 100mA
+     Interface: 0
+     - Alternate Setting 0, Endpoints: 1
+     - Class Hub
+     - Endpoint 1 In Interrupt MaxPacket 1 Interval 12ms
+
+4: Mass Storage,  USB Revision 2.0
+ - USB Disk 2.0 5388931042117283614
+ - Class: (from Interface) Mass Storage
+ - PacketSize: 64  Configurations: 1
+ - Vendor: 0x346d  Product 0x5678 Version 2.0
+   Configuration: 1
+   - Interfaces: 1 Bus Powered 100mA
+     Interface: 0
+     - Alternate Setting 0, Endpoints: 2
+     - Class Mass Storage, Transp. SCSI, Bulk only
+     - Endpoint 1 Out Bulk MaxPacket 512
+     - Endpoint 2 In Bulk MaxPacket 512
+
+5: ,  USB Revision 2.1
+ - RH-230809-X Integrated Camera 
+ - Class: 
+ - PacketSize: 64  Configurations: 1
+ - Vendor: 0x0c45  Product 0x64ab Version 163.35
+   Configuration: 1
+   - Interfaces: 2 Bus Powered 500mA
+     Interface: 0
+     - Alternate Setting 0, Endpoints: 1
+     - Class 
+     - String: "Integrated Camera"
+     - Endpoint 7 In Interrupt MaxPacket 16 Interval 8ms
+     Interface: 1
+     - Alternate Setting 0, Endpoints: 0
+     - Class 
+     - Endpoint 1 In Isochronous MaxPacket 1020
+     - Endpoint 1 In Isochronous MaxPacket 3068
+     - Endpoint 1 In Isochronous MaxPacket 5116
+
+fastboot# usb tree
+USB device tree:
+  1  Hub (480 Mb/s, 0mA)
+  |  u-boot EHCI Host Controller 
+  |
+  |+-2  Vendor specific (480 Mb/s, 500mA)
+  |    aicsemi AIC Wlan 20190227
+  |  
+  |+-3  Hub (480 Mb/s, 100mA)
+  | |   USB2.0 Hub 
+  | |
+  | |+-5   (480 Mb/s, 500mA)
+  |      RH-230809-X Integrated Camera 
+  |    
+  |+-4  Mass Storage (480 Mb/s, 100mA)
+       USB Disk 2.0 5388931042117283614
+     
+fastboot# usb storage
+  Device 0: Vendor: VendorCo Rev: 2.00 Prod: ProductCode     
+            Type: Removable Hard Disk
+            Capacity: 30000.0 MB = 29.2 GB (61440000 x 512)
+fastboot# fatls usb 0:1 /
+** Unrecognized filesystem type **
+fastboot# part list usb 0
+Unknown command 'part' - try 'help'
+fastboot# part list usb 0          help
+Unknown command 'part' - try 'help'
+fastboot# part help         help
+?         - alias for 'help'
+base      - print or set address offset
+bdinfo    - print Board Info structure
+bootatf   - boot atf ,kernel and secureos from memory
+bootatf32 - boot atf ,kernel[32bit] and secureos from memory
+bootp     - boot image via network using BOOTP/TFTP protocol
+cmp       - memory compare
+cp        - memory copy
+crc32     - checksum calculation
+cu        - do loader USB mandatory upgrade
+ddr       - ddr training function
+editenv   - edit environment variable
+env       - environment handling commands
+ext4load  - load binary file from a Ext4 filesystem
+ext4ls    - list files in a directory (default /)
+ext4size  - determine a file's size
+fatinfo   - print information about filesystem
+fatload   - load binary file from a dos filesystem
+fatls     - list files in a directory (default /)
+fatmkdir  - create a directory
+fatrm     - delete a file
+fatsize   - determine a file's size
+fatwrite  - write file into a dos filesystem
+getinfo   - print hardware information
+go        - start application at address 'addr'
+gzwrite   - unzip and write memory to block device
+help      - print command description/usage
+i2c_read  - I2C Read, please be careful !!!
+i2c_write - I2C Write, please be careful !!!
+loadb     - load binary file over serial line (kermit mode)
+loader_upgrade- do loader USB mandatory upgrade
+loadsos   - load secure os at address <addr>
+loadx     - load binary file over serial line (xmodem mode)
+loady     - load binary file over serial line (ymodem mode)
+loop      - infinite loop on address range
+md        - memory display
+mii       - MII utility commands
+mm        - memory modify (auto-incrementing address)
+mmc       - MMC sub system
+mmcinfo   - display MMC info
+mw        - memory write (fill)
+nm        - memory modify (constant address)
+otpreadall- read otp ,for example otpreadall 
+otpwrite  - write otp ,for example otpwrite adddress value 
+ping      - send ICMP ECHO_REQUEST to network host
+printenv  - print environment variables
+reset     - Perform RESET of the CPU
+run       - run commands in an environment variable
+saveenv   - save environment variables to persistent storage
+setenv    - set environment variables
+sleep     - delay execution for some time
+standby   - test standby 
+start_slaveboot- slaveboot debug
+tftp      - tftp	- download or upload image via network using TFTP protocol
+tftpboot  - boot image via network using TFTP protocol
+tftpput   - TFTP put command, for uploading files to a server
+timershow - timer_show start
+unzip     - unzip a memory region
+usb       - USB sub-system
+usbboot   - boot from USB device
+version   - print monitor, compiler and linker version
+fastboot# usb reset
+resetting USB...
+USB not stopped: usbkbd still using USB
+fastboot# usb reset           usb stop
+USB not stopped: usbkbd still using USB
+fastboot# reset
+resetting ...
+
+
+System startup
+
+
+version:U-Boot 2019.07 (Sep 02 2023 - 11:18:39 +0800)
+
+TLB ADDR:0xe000000
+Build Date:    Sep  2 2023, 11:18:55
+CPU:           Hi3751v352F 
+Boot Media:    eMMC
+
+gd:10bfff50,DRAM addr:0x0,size:0x40000000,actual size:0x40000000
+1 GiB
+DRAM actual size:1 GiB
+WARNING: Caches not enabled
+board_init,41
+MMC:   hisi-sdhci: 0
+
+EMMC/MMC/SD controller initialization.
+current clock: 400000Hz, host selected_mode: 0x0
+current clock: 52000000Hz, host selected_mode: 0x4
+current clock: 120000000Hz, host selected_mode: 0xd
+MMC/SD Card:
+    MID:         0x15
+    Read Block:  512 Bytes
+    Write Block: 512 Bytes
+    Chip Size:   3728M Bytes (High Capacity)
+    Name:        "4FTE4"
+    Chip Type:   MMC
+    Version:     5.1
+    Speed:       120000000Hz
+    Bus Width:   8bit
+    Mode:        HS400ES
+env_mmc_set_offset m_offset 0x800000, b_offset 0x0
+Loading Environment from MMC... OK
+Net:   
+
+
+Slave boot startup
+
+
+version:U-Boot 2019.07 (Sep 02 2023 - 11:19:10 +0800)
+
+TLB ADDR:0x10e00000
+Build Date:    Sep  2 2023, 11:19:27
+CPU:           Hi3751v352F 
+Boot Media:    eMMC
+
+gd:13ffff50,DRAM addr:0x0,size:0x40000000,actual size:0x40000000
+1 GiB
+DRAM actual size:1 GiB
+WARNING: Caches not enabled
+board_init,41
+
+The DDR memory layout:
+      page table: 0x10e00000 - 0x11200000  4 MiB
+           stack: 0x11200000 - 0x11600000  4 MiB
+           .text: 0x14000000 - 0x1406f070  444.1 KiB
+            data: 0x1406f070 - 0x140e26d4  461.6 KiB
+init_sequence_r done!
+Loading Environment from MAILBOX... keyvalue = 255
+OK
+set LOG level 3 
+ERR: Tcon didn't burn or is broken ![cpu1][59ms]panel_drv_get_image_info[645]NOTICE: parse panel_img
+[cpu1][66ms]hi_drv_panel_init[1357]NOTICE: PANEL start power_on:
+ERR: Tcon didn't burn or is broken !ERR: Tcon didn't burn or is broken ![cpu1][75ms]hi_drv_pdm_get_tcon_param[2113]NOTICE: it is not tcon mode now !
+HPLL clk=811814400, int_part=0x2087, minor_part=0x124d6a16 
+HPLL set new mode
+vo_hd_tv_cksel=5
+ERR: Tcon didn't burn or is broken !
+SDK_VERSION: [HiDPTAndroidV600R001C00SPC070CP005]
+CUSTOM func[hi_drv_custom_board_init] line[644] :--board name is:HI3751V350_DEMO_BOARD, power on optimize: TRUE
+CUSTOM func[custom_get_projectid] line[258] :Project Id: 384 
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO7_4 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_1 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO20_6 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_1 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_5 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_7 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_6 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_5 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO7_0 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_3 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO7_7 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO8_0 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO8_2 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO2_6 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO5_5 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_7 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO6_2 to 1
+CUSTOM func[custom_get_faninfo] line[240] :FAN info:  fan0(freq=36000, duty=570) fan1(freq=0, duty=0)
+CUSTOM func[custom_set_pwm] line[350] :INFO: call pwm_set_enable . pwmNo(0x2) freq(36000) duty(570) inv(1)
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_5 to 0
+CUSTOM func[hi_drv_custom_board_init] line[656] :--board name is:HI3751V350_DEMO_BOARD, power on optimize: TRUE
+[cpu1][285ms]panel_drv_set_intf_power[826]NOTICE: timing first
+panel_index: 90:
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO5_7 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO7_1 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO1_6 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO1_7 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO0_2 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_0 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO8_1 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO0_6 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO2_0 to 1
+panel_init: no need send data
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_0 to 1
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO0_2 to 1
+       scanning usb for storage devices... 1 Storage Device(s) found
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# <INTERRUPT>
+fastboot# CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_7 to 1
+CUSTOM func[custom_pull_gpio_demo] line[459] :INFO: pull wifi power on delay: <4077 ms.>
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_7 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_7 to 1
+Try to enter wfi
+usb start
+hiusb usb phy release
+starting USB...
+USB0:   hiusb usb phy init
+hiusb phy0_rg_pll_lock:1
+hiusb read otp trim: 0xf
+USB EHCI 1.00
+scanning bus 0 for devices... 5 USB Device(s) found
+       scanning usb for storage devices... 1 Storage Device(s) found
+fastboot# usb storage
+  Device 0: Vendor: VendorCo Rev: 2.00 Prod: ProductCode     
+            Type: Removable Hard Disk
+            Capacity: 30000.0 MB = 29.2 GB (61440000 x 512)
+fastboot# usb     fatls usb 0:1 /
+
+0 file(s), 0 dir(s)
+
+fastboot# printenv
+baudrate=115200
+bootargs=androidboot.hardware=bigfish selinux=1 androidboot.selinux=permissive androidboot.serialno=0123456789 firmware_class.path=/vendor/firmware/ console=ttyAMA0,115200 loglevel=3 no_console_suspend blkdevparts=mmcblk0:8M(fastboot),1M(bootargs),1M(bootargsbak),2M(slaveboot),40M(recovery),8M(panelparam),2M(deviceinfo),40M(logo),40M(boot),1M(dtbo),2M(atf),8M(trustedcore),10M(securestore),1M(versioninfo),1M(misc),1M(bootmusic),1M(bootmusicsec),1M(tconparam),1M(demura),1226M(system)ro,200M(vendor)ro,50M(atv),20M(log),100M(cache),-(userdata) skip_initramfs init=/init root=/dev/mmcblk0p20 rootwait mtdparts=hi_sfc:-(hi_sfc) pci=nomsi mmz=ddr,0,0,8M vmalloc=400M irqflood=20000 cgroup.memory=nokmem swapaccount=0 rootdelay=2 block.events_dfl_poll_msecs=2000 mem=1024M androidboot.mem.size=1024M hilog=on androidboot.projectid=384
+bootdelay=0
+bootfile=uImage
+debugstatus=1
+ethact=up
+ethaddr=XX:XX:XX:XX:XX:XX (redacted)
+flashArgs=bootargs=64K,panelparam=512K,deviceinfo=2M,logo=512K,tconparam=1536K
+gmac_debug=0
+ipaddr=192.168.1.10
+mem_1G=mem=1024M androidboot.mem.size=1024M
+mem_2G=mem=2048M androidboot.mem.size=2048M
+mem_512M=mem=512M androidboot.mem.size=512M
+netmask=255.255.255.0
+phyaddr=3,1
+phygpio=none,none
+phyintf=mii,rgmii
+phymdio=0,1
+recoverybootargs=androidboot.hardware=bigfish selinux=1 androidboot.selinux=permissive firmware_class.path=/vendor/firmware/ console=ttyAMA0,115200 loglevel=7 no_console_suspend blkdevparts=mmcblk0:8M(fastboot),1M(bootargs),1M(bootargsbak),2M(slaveboot),40M(recovery),8M(panelparam),2M(deviceinfo),40M(logo),40M(boot),1M(dtbo),2M(atf),8M(trustedcore),10M(securestore),1M(versioninfo),1M(misc),1M(bootmusic),1M(bootmusicsec),1M(tconparam),1M(demura),1226M(system),200M(vendor),50M(atv),20M(log),100M(cache),-(userdata) mmz=ddr,0,0,8M init=/init mtdparts=hi_sfc:-(hi_sfc) pci=nomsi mmz=ddr,0,0,8M vmalloc=400M mem=1024M androidboot.mem.size=1024M
+reserveMemArgs=tconparam=1M,panelparam=512K,gfx_zme_coef=384,VDP_STT=1792,SR_ZME_COEF=7488,ampinfo=8,GRAPHIC_HIFB_HD=8100K
+serverip=192.168.1.1
+stderr=serial
+stdin=serial
+stdout=serial
+ver=version:U-Boot 2019.07 (Sep 02 2023 - 11:18:39 +0800)
+
+Environment size: 2142/65532 bytes
+fastboot# 

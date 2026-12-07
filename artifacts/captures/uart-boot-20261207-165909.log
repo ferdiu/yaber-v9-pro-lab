@@ -1,0 +1,65 @@
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO3_7 to 1
+CUSTOM func[custom_pull_gpio_demo] line[459] :INFO: pull wifi power on delay: <4077 ms.>
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_7 to 0
+CUSTOM func[custom_set_gpio] line[288] :INFO: set GPIO4_7 to 1
+Try to enter wfi
+console:/ $ id
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1007(log),3009(readproc) context=u:r:shell:s0
+console:/ $ 
+143|console:/ $ [   57.799112] reboot: Power down
+
+======== [PARAM] ========
+SYSID: 0x19060350
+SUSPENDTYPE: shutdown
+GPIO GROUP 0x0 disable
+GPIO GROUP 0x1 disable
+GPIO GROUP 0x2 disable
+GPIO GROUP 0x3 disable
+GPIO GROUP 0x4 disable
+TIMER WAKEUP: 0xffffffff
+IR NUM: 0x4
+IR KEY: 0xf40bf708
+IR KEY: 0xeb14fd02
+IR KEY: 0x639cff00
+IR KEY: 0xbf40fe01
+LSADC ZERO: 0xff
+LSADC channel A enable
+LSADC channel B disable
+LSADC channel C disable
+LSADC channel D disable
+LSADC GLITCHSAMPLE: 0x5
+LSADC TIMESCAN: 0x258
+LSADC POWERKEY0: 0x0, 0x10
+LSADC POWERKEY1: 0xff, 0xff
+LSADC POWERKEY2: 0xff, 0xff
+LSADC POWERKEY3: 0x0, 0x0
+UART wakeup key: 0xff
+auto wakeup flag: 0x0
+wakeup condition: 0xc9
+power down delay: 0x4b0
+power up delay: 0x14
+light on
+CEC ONE play: 0x0
+HDMIRX_CLK_WKUP: 0x0
+HDMIRX HPD invert: 0xf
+HDMIRX HPD function: 0x0
+HDMIRX g_cec_wake_up: 0x0
+HDMIRX g_suspend_port: 0x5000000
+auto hpd cfg!
+i2c pull up disable
+lsadc:6bit,data_delta=8,enable deglitch,power down,continue scan
+VGA wakeup is off!
+====== [MCU init ready] ======
+power down ARM ===>
+ddr_power_ctrl:50201
+group 2,bit 5 have no pinmux
+====== [ARM power down] ======
+group 2,bit 6 have no pinmux
+stb gpio states:
+group	dir(0:in 1:out)	level(0:low 1:high)	func(0:other 1:gpio)
+0	01110010	00010010	01110000
+1	00000000	00000000	00000010
+2	11100000	11000000	00000000
+3	00000000	00000000	00000000
+4	00000000	00000000	00000000
+===== [waiting for powerkey] =====

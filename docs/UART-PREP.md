@@ -78,10 +78,9 @@ unknown. That is what the physical inspection is for.
 
 ## 5. Interactive tests (only after a clean sniff capture)
 
-- [ ] **Ctrl+C at U-Boot** (experiment 012 says the build accepts it;
-      `bootdelay=0` means the window is tiny — hold/send Ctrl+C from
-      power-on). If prompt: `help`, `printenv` — **read-only commands
-      only**. `saveenv`, `setenv`, `usb` writes are forbidden.
+- [x] **Ctrl+C at U-Boot** (works — hold from power-on; 2026-12-07,
+      experiment 022). `help` + `printenv` captured. Read-only commands
+      only: `saveenv`, `setenv`, `usb` writes remain forbidden.
 - [ ] **Recovery root shell**: boot to recovery (via `adb reboot
       recovery` over TCP, which is the sanctioned path), expect the
       `busybox sh` prompt from experiment 014. Read-only exploration
@@ -107,7 +106,8 @@ unknown. That is what the physical inspection is for.
 
 ## 7. Done criteria for Phase 4
 
-- [ ] Boot log captured and archived (text, hashed).
-- [ ] U-Boot command surface documented (`help`, `printenv`) — read-only.
+- [x] Boot log captured and archived (text, hashed). (experiment 022)
+- [x] U-Boot command surface documented (`help`, `printenv`) — read-only.
+      (experiment 022)
 - [ ] Recovery serial root shell confirmed and documented.
 - [ ] ROADMAP Phase 4 boxes ticked; diary entry written.
