@@ -11,3 +11,8 @@ raw/
 
 # Kernel build outputs (reproducible via scripts/build-kernel.sh)
 artifacts/build/
+
+# Local UART session logs (see scripts/uart-console.sh) — raw captures
+# may contain device-specific data; sanitize before archiving into
+# artifacts/captures/.
+uart-logs/
