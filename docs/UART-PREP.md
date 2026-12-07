@@ -100,6 +100,11 @@ unknown. That is what the physical inspection is for.
   managed by stock firmware here — we are not changing that path yet).
 - One hand rule when probing a powered board; no shorts across
   connectors.
+- **Protect the panel: if a test hangs with the lens lit (frozen boot
+  logo), unplug power immediately — do not leave a static image on the
+  LCD.** All our tests are RAM-only, so a power cut is always safe;
+  a burnt-in panel is not recoverable. Wait 20–30 s before replugging
+  (clean cold reset).
 - If anything looks different from the evidence table above (different
   board revision, 1.8 V levels, no pads), **stop and reassess** —
   the Elektroda brick story is the cautionary tale.
