@@ -63,3 +63,24 @@ Open items before the live test: determine BL31's expected load
 address and whether `bootatf_normalize` handles the SDK_VER! header
 (continue disassembly around file 0x4ef99 reference, or probe live —
 a wrong address just hangs, no writes involved).
+
+## Resolution (same day, continued analysis)
+
+- `bootatf_normalize` is merely the internal name of the `bootatf`
+  body (printed in usage errors) — no header stripping happens; the
+  caller supplies ATF at its linked address.
+- **BL31 loads/runs at 0x11000000**, found three ways: a descriptor
+  table in U-Boot (file 0x1fe0: `{1, size 0x63000, src_offset 0x1000,
+  dst 0x11000000}`); pointer clusters inside `atf.img` (code pointers
+  at 0x11008xxx, stacks near 0x18000000, tables in the 0x17d00000
+  reserved region); and consistency with the FDT memreserve map
+  (0x10e00000-0x140e3000 covers BL31, U-Boot stack and text).
+- **ATF payload = `atf.img[0x1000 : 0x64000]`** (AArch64 code starts
+  at offset 0x1000, matching the table's src_offset).
+- **BL31 is already resident at 0x11000000** in the running system —
+  the first live test can skip loading ATF entirely and pass
+  0x11000000 as addr1.
+- Live test recipe (stock-first): `fatload usb 0:1 0x10008000
+  zImage-stock` + `fatload usb 0:1 0x16000000 fdt.dtb` (free RAM,
+  below the 0x16dd6000 reserve), then `bootatf32 0x11000000
+  0x10008000 0x16000000`.
