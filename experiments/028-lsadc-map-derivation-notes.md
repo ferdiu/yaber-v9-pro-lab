@@ -137,9 +137,31 @@ a start/enable register whose unused bits are don't-care).
 
 ## 4. The decisive cross-check: HiSilicon's own driver, vendored here
 
+> **Provenance caveat (added after review, 2026-12-12).** `adc_hi35xx` comes
+> from the **hi3516dv300 / hi3518ev300** SDKs — camera SoCs, *not* our
+> `Hi3751V352F`. "Same ADC IP" is an **assumption**, not an established fact:
+> HiSilicon reuses blocks across families, but nothing yet proves this one
+> transfers. Treat the hi35xx table below as **semantic corroboration only**.
+> What *is* established for our silicon:
+> - our own vendor 4.9 kernel image contains a real `hi_lsadc` module
+>   (`lsadc_set_config`/`set_param`/`get_value`/`get_config_value`/
+>   `pm_suspend`/`pm_resume`, `set_lsadc_wakeup_condition`) — re-verified by
+>   re-extracting `boot.img` → zImage → vmlinux and reading its kallsyms;
+> - the **only** occurrence of the literal `0xf8007000` in that entire
+>   image sits inside the `hi_lsadc` code region (`0xc08044d4`, base
+>   `0xc0008000`), independently confirming the block base we probed;
+> - the device itself corroborates two offsets without any driver's help:
+>   the companion MCU writes `GLITCHSAMPLE 0x5` → `+0x04` and
+>   `TIMESCAN 0x258` → `+0x08`, and our `+0x00 = 0x80FF` equals the hi35xx
+>   CONFIG **reset** value;
+> - **not** corroborated by our silicon yet: `START 0x1c` / `STOP 0x20`
+>   (hi35xx-only) and the `DATA0/DATA1` vs `+0x0C` result location.
+> The hi3751 SDK we have ships **no** LSADC register definitions — only the
+> clock-gate bits in `hi_reg_crg.h` — which is why this remains inference.
+
 `raw/device_soc_hisilicon/common/platform/adc/adc_hi35xx.h` is a
-**Linux/HDF driver for the same ADC IP** with names for every offset, and
-it settles the semantics the vendor binary left unnamed:
+**Linux/HDF driver for an ADC IP of the hi3516 family** with names for every
+offset, and it supplies the semantics the vendor binary left unnamed:
 
 ```
 HI35XX_ADC_CONFIG         0x0      CONFIG_REG_RESET_VALUE  0x80ff

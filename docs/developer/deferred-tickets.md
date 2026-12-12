@@ -76,6 +76,16 @@ address later"). Each entry records provenance, severity, and status.
 ### DEC-3 · LSADC: NTC channel and result-register offset still unresolved · OPEN · MEDIUM · opened 2026-12-12
 - **From:** LSADC derivation, `experiments/028-lsadc-map-derivation-notes.md` (2026-12-12, from `hi_lsadc.ko` and the vendored `raw/device_soc_hisilicon/common/platform/adc/adc_hi35xx.{h,c}`), plus the companion MCU dump in `uart-logs/uart-20261212-115315.log`.
 - **Problem:** the block layout is now derived and consistent (`+0x00` CONFIG with `0x80FF` = IP reset value, bit 15 = analog in reset; STOP `+0x20` → configure → START `+0x1C`; `+0x04`/`+0x08` = GLITCHSAMPLE/TIMESCAN as the MCU writes them; `+0x14` = INTR_STATUS flagged on channels 0 and 3). Two questions remain and block any thermal curve: **(a)** which channel carries the NTC — the MCU says "channel A" (bit 8) while experiment 020's constant `0xFC012200` implies channel 1 (bit 9); **(b)** whether the result word is `+0x0C` (what the vendor driver reads, but a *hole* in the hi35xx register map — medium confidence, argued only from the INT_STATUS correlation) or `DATA0/DATA1` at `+0x2C`/`+0x30`. Until both are settled, `fanctl` must stay `BACKEND=stub` and `LSADC_VERIFIED=0`; the fan keeps running at U-Boot's 570/1000.
+- **2026-12-12 note:** provenance re-checked after review. `adc_hi35xx` is
+  from the **hi3516/hi3518 camera SoCs**, not our `Hi3751V352F`, so "same IP"
+  is an assumption — the offsets it supplies (notably `START 0x1c` /
+  `STOP 0x20`) are **not** proven for our silicon. What is device- or
+  binary-verified: `hi_lsadc` exists in our vendor kernel; `0xf8007000` is
+  the only occurrence of that literal in the whole image (inside the
+  `hi_lsadc` region); the MCU writes `GLITCHSAMPLE 0x5`/`TIMESCAN 0x258` to
+  `+0x04`/`+0x08`; and `+0x00 = 0x80FF` equals the hi35xx CONFIG **reset**
+  value. The hi3751 SDK in `raw/` ships no LSADC register definitions at all,
+  only the clock gate. Treat the probe in 028 §8 as the arbiter.
 - **Action:** one short read-only session using the probe in experiment 028 §8 — dump `+0x0C…+0x3C` and the clock gate `0xf8a20500` with decimal addresses (note DEBT-1), then, if the passive dump is inconclusive, one approved write of the CONFIG word with a single channel enabled and a re-read. Set `LSADC_VERIFIED=1` and `BACKEND=devmem` only after an on-silicon read-back matches a plausible NTC temperature.
 
 ## Operations (OPS)
