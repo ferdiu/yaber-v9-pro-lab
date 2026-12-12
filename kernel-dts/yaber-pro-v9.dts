@@ -33,8 +33,13 @@
 		pdmparam = "version=1.0.0.2 bootargsPart=0x17bcf000,0x10000 panelparamPart=0x17b4e000,0x80000 deviceinfoPart=0x1794d000,0x200000 logoPart=0x178cc000,0x80000 tconparamPart=0x1774b000,0x180000 tconparam=0x1764a000,0x100000 panelparam=0x175c9000,0x80000 gfx_zme_coef=0x175c7000,0x1000 VDP_STT=0x175c5000,0x1000 SR_ZME_COEF=0x175c2000,0x2000 ampinfo=0x175c0000,0x1000 GRAPHIC_HIFB_HD=0x16dd6000,0x7e9000 RuntimePart=0x10e00000,0x32e3000 ";
 		/* RAM initramfs lab kernel; serial console on ttyAMA0.
 		 * blkdevparts kept so partition names match the stock layout
-		 * (read-only inspection only). */
-		bootargs = "console=ttyAMA0,115200 loglevel=7 mem=1024M vmalloc=400M mmz=ddr,0,0,8M rdinit=/init blkdevparts=mmcblk0:8M(fastboot),1M(bootargs),1M(bootargsbak),2M(slaveboot),40M(recovery),8M(panelparam),2M(deviceinfo),40M(logo),40M(boot),1M(dtbo),2M(atf),8M(trustedcore),10M(securestore),1M(versioninfo),1M(misc),1M(bootmusic),1M(bootmusicsec),1M(tconparam),1M(demura),1226M(system)ro,200M(vendor)ro,50M(atv),20M(log),100M(cache),-(userdata)";
+		 * (read-only inspection only).
+		 * `earlycon keep_bootcon`: the pl011 console driver probes
+		 * late enough that any failure in decompression, page tables,
+		 * time_init or SMP bring-up would otherwise be silent — with
+		 * earlycon we see the log from "Booting Linux on physical
+		 * CPU" onwards (earlycon picks up stdout-path -> arm,pl011). */
+		bootargs = "earlycon keep_bootcon console=ttyAMA0,115200 loglevel=7 mem=1024M vmalloc=400M mmz=ddr,0,0,8M rdinit=/init blkdevparts=mmcblk0:8M(fastboot),1M(bootargs),1M(bootargsbak),2M(slaveboot),40M(recovery),8M(panelparam),2M(deviceinfo),40M(logo),40M(boot),1M(dtbo),2M(atf),8M(trustedcore),10M(securestore),1M(versioninfo),1M(misc),1M(bootmusic),1M(bootmusicsec),1M(tconparam),1M(demura),1226M(system)ro,200M(vendor)ro,50M(atv),20M(log),100M(cache),-(userdata)";
 		stdout-path = &uart0; /* uart@f8b00000, 115200 8N1 */
 	};
 };
