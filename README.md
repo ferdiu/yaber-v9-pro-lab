@@ -69,6 +69,8 @@ Then:
 ./scripts/adb-device.sh --root 'su 0 id'      # vendor root path (read-only)
 ./scripts/backup-partitions.sh                # full verified eMMC backup
 ./scripts/backup-partitions.sh -s             # boot-chain only (small)
+./scripts/uart-console.sh                     # local adapter, or the RPi when UART_SSH is set
+./scripts/uart-console.sh --local             # force a locally attached adapter
 ```
 
 ## Repository layout
@@ -77,10 +79,11 @@ Then:
 |---|---|
 | `docs/ROADMAP.md` | phased plan toward USB-booted Linux, with status |
 | `experiments/` | first-person investigation diary, one file per step, in execution order |
-| `scripts/` | tool check, ADB wrapper, verified backup script |
+| `scripts/` | tool check, ADB wrapper, verified backup script, UART console (local or over SSH) |
+| `scripts/tests/` | stub-based tests for the UART console and tool check |
 | `artifacts/captures/` | text evidence from the device (FDT source, module/firmware listings) — sanitized |
 | `artifacts/backups/` | raw partition images — **gitignored, contains personal data** |
-| `.env.example` | device endpoint configuration template |
+| `.env.example` | device endpoint and UART transport template |
 
 ## Diary
 

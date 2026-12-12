@@ -1,5 +1,7 @@
 # Local device configuration (never commit real IPs)
 .env
+# Plan/spec working notes and task reports. AGENTS.md: never commit these.
+docs/superpowers/
 
 # Raw device dumps — may contain serial numbers, MAC addresses,
 # Wi-Fi credentials and other personal data. Keep local copies only;

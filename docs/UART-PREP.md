@@ -70,11 +70,69 @@ unknown. That is what the physical inspection is for.
 
 1. **Three wires max: GND, TX(device)→RX(adapter).** Leave the
    adapter's TX disconnected for the first boot.
-2. Adapter in PC, `picocom -b 115200 /dev/ttyUSB0`, log to file.
+2. Adapter on the PC, `./scripts/uart-console.sh` (it picks the first
+   `/dev/ttyUSB*` and logs to `uart-logs/`). With the adapter on the Pi
+   instead, see "Remote console via SSH" below.
 3. Power on the projector. Expect: U-Boot banner → kernel → Android.
 4. Confirm: baud correct (readable text), console is `ttyAMA0`,
    U-Boot version/date matches `fastboot.img` strings.
 5. If garbage: try 57600 / 38400 / 921600 before touching anything.
+
+### Remote console via SSH (adapter on the Raspberry Pi)
+
+The adapter does not have to sit on the workstation. Ours is on the
+Raspberry Pi `dev-pi`, still wired to the same three pads; the
+workstation reaches it over SSH and needs only `ssh`/`scp` locally:
+
+    projector UART (3.3 V) → USB-TTL adapter → dev-pi → ssh → workstation
+
+`scripts/uart-console.sh` picks the transport from `.env` (or from the
+CLI), runs `picocom` **on the Pi** (`minicom` if that is all the Pi has),
+and still leaves the session log in `uart-logs/` here. The three optional
+keys:
+
+    UART_SSH=dev-pi           # ssh target: alias or user@host; empty = local mode
+    UART_REMOTE_PORT=         # serial device there; empty = probe ttyUSB0,
+                              # ttyUSB1, ttyAMA0, serial0
+    UART_REMOTE_LOG_DIR=/tmp  # where the remote log waits to be pulled back
+
+- [ ] Precedence, in both scripts: a value already exported in the shell
+      wins over `.env` (dotenv convention), and `--ssh <target>` /
+      `--local` win over both — a one-off run never edits a shared file.
+- [ ] `./scripts/uart-console.sh` prints the remote log path *before* the
+      session starts, then `ssh -t` + `picocom -g` writes it on the Pi.
+      On exit the file is pulled to `uart-logs/uart-<timestamp>.log`
+      (mode 600, receive-only — the same format as the existing captures)
+      and the remote copy is deleted; a failed pull leaves it on the Pi
+      and prints the exact `scp` command to recover it.
+- [ ] `--local` forces an adapter attached to this PC. A positional
+      `/dev/ttyUSB*` port applies to local mode only — pin the remote
+      device with `UART_REMOTE_PORT` instead.
+- [ ] Probes run with `-o BatchMode=yes -o ConnectTimeout=5`, so a
+      powered-down Pi fails within seconds instead of waiting for a
+      password. BatchMode only covers the probes: the interactive session
+      still authenticates normally, so a key (or agent) for `dev-pi` is a
+      prerequisite for remote mode.
+- [ ] `UART_REMOTE_LOG_DIR` must be a plain path (letters, digits, `/`,
+      `.`, `_`, `-`) and is created on the Pi if missing — a path scp
+      cannot carry verbatim is rejected up front with a named error.
+- [ ] A `.env` that is present but malformed (`UART_SSH = dev-pi`, a
+      stray quote, a line that is not `KEY=value`) is reported with
+      `file:line` and stops `uart-console.sh` instead of silently
+      dropping back to the local adapter. `check-tools.sh` reports it as
+      `.env  BAD` but stays exit 0, so an ADB-only workflow is never
+      blocked by a UART typo.
+- [ ] `./scripts/check-tools.sh` reports `uart@dev-pi picocom OK`, or
+      `MISSING (install picocom on the RPi)` /
+      `UNREACHABLE (ssh probe failed — is the RPi up?)`. Unreachable is
+      reported, not a fatal tool failure. If `ssh` itself is missing
+      locally the row says `NOT PROBED (no local ssh)` rather than
+      blaming the Pi.
+- [ ] **Read-only is unchanged (§6):** SSH access to the Pi grants no
+      permission to write to the projector. The U-Boot writes (`saveenv`,
+      `setenv`, `mw`, `fatwrite`, `gzwrite`, `otpwrite`) stay forbidden;
+      the only bytes written anywhere are the log on the Pi
+      (`UART_REMOTE_LOG_DIR`) and `uart-logs/` here.
 
 ## 5. Interactive tests (only after a clean sniff capture)
 
