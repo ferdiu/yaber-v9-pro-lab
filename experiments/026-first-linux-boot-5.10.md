@@ -42,9 +42,18 @@ CPUs", not faults). `Comm: sh` = busybox `sh` from our initramfs.
 3. PID 1 exiting = kernel panic, with exit code 0 (a *clean* exit, which is why
    the message looks odd).
 
-The panel was untouched (no display driver, no lamp GPIO, no PWM writes) —
-visually the projector still showed the last vendor frame, which is exactly
-why the log, not the screen, is the source of truth.
+The panel was untouched **by the kernel** — but note the correction below: the
+bootloader lights the lamp and leaves a static image up, so the screen is
+**not** evidence of anything our payload did. The log, not the screen, is the
+source of truth.
+
+> **Correction (same day, operator observation):** the lamp is ON, showing the
+> stock boot image, for every RAM-boot test — the slave-boot stage powers the
+> panel (`panel_drv_init`, `panel_drv_set_intf_power`, `custom_set_gpio` in the
+> boot log) before `fastboot#` is ever printed. Our earlier assumption that a
+> driver-less kernel keeps the panel dark was wrong. Consequence: every session
+> is burn-in-limited (see UART-PREP §6) and must be kept short with a prompt
+> power-off.
 
 **Fixes (both, belt and braces):**
 

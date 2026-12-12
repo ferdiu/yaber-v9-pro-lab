@@ -36,9 +36,11 @@
 # (./scripts/build-usbstick.sh embed): this boot path has no ramdisk
 # argument and mach-s5 never uses initrd_phys (exp 025 requirements).
 #
-# RAM-only test: no eMMC writes; recovery is a power cycle. Our 5.10
-# payload has no display driver, so the lens should stay dark — but if a
-# test hangs WITH the lens lit: UNPLUG IMMEDIATELY (LCD burn-in risk,
+# RAM-only test: no eMMC writes; recovery is a power cycle. NOTE: the
+# lamp and a static boot image are ON for every lab boot — the bootloader
+# (not our driver-less kernel) lights the panel before the prompt appears.
+# Every session is therefore burn-in-limited: keep it short and power off
+# promptly; if a test hangs, UNPLUG IMMEDIATELY (LCD burn-in risk,
 # UART-PREP §6). Wait 20-30 s before replugging.
 
 set -euo pipefail
@@ -146,7 +148,9 @@ md.b 0xa000000 4
 bootatf32 0x17d00000 0x80000 0xa000000
 # Expected: load_bootatf -> 13x fdt_add_mem -> "bl33_ep->spsr = 0x1D3" ->
 # BL31 v2.0 banner -> "Uncompressing Linux..." -> our initramfs.
-# If it hangs WITH the lens lit: unplug immediately (LCD burn-in,
+# NOTE: the lamp and a static boot image are ON for the whole session —
+# the BOOTLOADER lights the panel, not our kernel. Keep sessions short
+# and power off promptly; on any hang, unplug immediately (LCD burn-in,
 # UART-PREP §6); wait 20-30 s before replugging.
 EOF
 

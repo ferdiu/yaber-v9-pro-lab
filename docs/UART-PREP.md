@@ -158,11 +158,15 @@ keys:
   managed by stock firmware here — we are not changing that path yet).
 - One hand rule when probing a powered board; no shorts across
   connectors.
-- **Protect the panel: if a test hangs with the lens lit (frozen boot
-  logo), unplug power immediately — do not leave a static image on the
-  LCD.** All our tests are RAM-only, so a power cut is always safe;
-  a burnt-in panel is not recoverable. Wait 20–30 s before replugging
-  (clean cold reset).
+- **Protect the panel: the lamp and a static boot image are ON during every
+  lab boot, put there by the bootloader** (`panel_drv_init` /
+  `panel_drv_set_intf_power` / `custom_set_gpio` run in the slave-boot log,
+  before `fastboot#`) — not by our kernel, and not something any kernel-side
+  change can avoid today. Treat every session as burn-in-limited: keep the
+  time between "lamp on" and "power off" short, and unplug immediately once
+  a test is done or if it hangs (frozen image). All our tests are RAM-only,
+  so a power cut is always safe; a burnt-in panel is not recoverable. Wait
+  20–30 s before replugging (clean cold reset).
 - If anything looks different from the evidence table above (different
   board revision, 1.8 V levels, no pads), **stop and reassess** —
   the Elektroda brick story is the cautionary tale.
