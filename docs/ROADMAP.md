@@ -142,10 +142,20 @@ pre-lamp requirement.
       (2026-12-07, experiment 022: **yes** — `usb start`, `fatload`,
       `ext4load` all present; FAT32 stick readable. GPT partition
       tables unsupported: stick must be MBR + FAT32.)
-- [ ] If yes: prepare a USB stick with a kernel + DTB + rootfs built from the
-      captured artifacts (stock kernel first, vendor modules stay out).
-- [ ] First boot attempt loads everything into RAM over UART/USB and never
-      touches eMMC — stock Android must still boot after unplugging.
+- [x] Validate the corrected RAM-boot recipe with known-good stock images —
+      2026-12-12, experiment 025: `bootatf32 0x17d00000 0x80000 0xa000000`
+      (uImage at 0x80000, dtbo payload at 0xa000000, stock BL31 at
+      0x17d00000) re-entered BL31 and booted stock Android **from RAM**.
+      `bootatf32` itself adds the uImage-header skip (entry = addr+0x40,
+      SPSR 0x1D3), confirmed by disassembly. exp 024's hang was purely the
+      wrong addresses. **G2 and the RAM-handoff half of G3 cleared.**
+- [ ] Prepare the custom USB payload: 5.10 zImage with the initramfs
+      embedded, wrapped in a 64-byte uImage header (no `mkimage` on the
+      host), plus our `yaber-pro-v9.dtb` (root compatible must keep
+      `"hisilicon,hi3751"`; needs slack for the 13 injected memreserves).
+- [ ] First custom-Linux boot attempt, loaded entirely into RAM over
+      UART/USB — never touches eMMC; stock Android must still boot after
+      unplugging.
 - [ ] If no USB boot: evaluate booting via recovery partition image swap
       (**write operation — requires explicit user approval and a tested
       restore procedure first**) or a chroot/proot Linux userspace under the
