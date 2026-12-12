@@ -167,12 +167,22 @@ pre-lamp requirement.
 - [~] Gate G4 for real: **PWM actuation DONE 2026-12-12** (experiment 027:
       fan driven from our kernel with the corrected channel-2/inverted-duty
       map; root cause of the old map's failure found — wrong channel, wrong
-      enable bit, no inversion). Still open: **temperature sensing** — the
-      LSADC block is uninitialised at boot (`+0x1C`/`+0x20` = 0) and its map
-      must be re-derived from the vendor driver, so `fanctl` stays
-      `BACKEND=stub` (fan at U-Boot's 570/1000) until then.
-- [ ] `fanctl`: corrected PWM constants + decimal addresses + inverted duty;
-      re-derive and implement the LSADC init/read sequence.
+      enable bit, no inversion). Still open: **temperature sensing**. The
+      LSADC map was re-derived offline (experiment 028 notes): offsets, bit
+      fields, init order (stop → configure → start) and the clock gate are
+      proven against `hi_lsadc.ko` plus HiSilicon's own `adc_hi35xx` driver
+      vendored here, and it explains the boot fingerprint (`+0x00` = the IP's
+      CONFIG reset value `0x80FF`, analog in reset). Two questions remain and
+      both need one read-only probe: which channel carries the NTC (the MCU
+      log says A, experiment 020's constant says 1) and whether the result
+      word is the vendor driver's `+0x0C` or `DATA0/DATA1` at `+0x2C/+0x30`.
+      Until then `fanctl` stays `BACKEND=stub` (fan at U-Boot's 570/1000).
+- [x] `fanctl`: corrected PWM constants + decimal addresses + inverted duty;
+      **DONE 2026-12-12** with a `fanctl set <per-mille>` bench mode and
+      stub-`devmem` tests (`scripts/tests/fanctl-test.sh`). The LSADC
+      init/read sequence is implemented but gated behind `LSADC_VERIFIED=0`
+      until the two questions above are answered — the map must not be
+      guessed into the default path.
 - [ ] USB-storage rootfs / network / dropbear on top of the booted kernel.
 - [ ] If no USB boot: evaluate booting via recovery partition image swap
       (**write operation — requires explicit user approval and a tested
@@ -188,10 +198,10 @@ pre-lamp requirement.
 
 ## Parked / deferred
 
-Deliberately parked, with enough context to resume cold:
-**[docs/DEFERRED.md](DEFERRED.md)** — UART standby wake key (remote power-on),
-turning the lamp off from Linux (MCU mailbox), the BL31 bootargs override, and
-the busybox devmem hex-address quirk.
+Deliberately parked, with provenance and resumption steps:
+**[docs/developer/deferred-tickets.md](developer/deferred-tickets.md)** — UART
+standby wake key (remote power-on), lamp/fan ownership by the standby MCU,
+the inert DT bootargs, and the busybox devmem hex-address quirk.
 
 ## Won't-assume list (verified traps)
 
