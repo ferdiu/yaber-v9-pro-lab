@@ -17,6 +17,10 @@ artifacts/build/
 # RAM-boot test payload (reproducible via scripts/prepare-usb-test-payload.sh)
 artifacts/usb-test-payload/
 
+# Custom-kernel RAM-boot payload (reproducible via
+# scripts/prepare-usb-custom-payload.sh)
+artifacts/usb-custom-payload/
+
 # Local UART session logs (see scripts/uart-console.sh) — raw captures
 # may contain device-specific data; sanitize before archiving into
 # artifacts/captures/.
