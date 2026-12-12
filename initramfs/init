@@ -10,20 +10,35 @@
 export PATH=/sbin:/bin
 mount -t proc proc /proc
 mount -t sysfs sys /sys
-mount -t devtmpfs dev /dev 2>/dev/null || true
+mount -t devtmpfs dev /dev || \
+    echo "WARN: devtmpfs mount failed — is CONFIG_DEVTMPFS set?"
 mount -t debugfs none /sys/kernel/debug 2>/dev/null || true
+
+# The kernel opens /dev/console for PID 1 before we run. If devtmpfs was
+# unavailable at that moment the shell inherits dead stdio, reads EOF and
+# exits — and an init that exits panics the kernel
+# ("Attempted to kill init! exitcode=0x00000000", experiment 026).
+# Re-open the console explicitly when the node exists.
+if [ -c /dev/console ]; then
+    exec </dev/console >/dev/console 2>&1
+fi
 
 echo "=== yaber-v9-pro-lab initramfs ==="
 uname -a
-
-# 1. Fan control first (gate G4). The daemon fails safe: on any error
-#    it leaves the fan at whatever the bootloader set (hardware default
-#    duty from ZYCustom.ini is 570/1000) and raises the alarm on console.
-/bin/fanctl daemon &
-
-# 2. Report identity vs stock FDT expectations.
+echo "console: $([ -c /dev/console ] && echo /dev/console ok || echo MISSING)"
 echo "cmdline: $(cat /proc/cmdline)"
 echo "reserved regions: $(grep -c no-map /proc/device-tree/reserved-memory/* 2>/dev/null | wc -l) (expect >= 17)"
 
+# 1. Fan control first (gate G4). The daemon fails safe: on any error it
+#    leaves the fan at whatever the bootloader set (hardware default duty
+#    from ZYCustom.ini is 570/1000) and raises the alarm on console.
+/bin/fanctl daemon &
+echo "fanctl: started (pid $!)"
+
+# 2. Drop to a shell and NEVER exit: an exiting PID 1 is a kernel panic.
 echo "--- drop to shell (read-only lab environment) ---"
-exec /bin/sh
+while :; do
+    /bin/sh -i
+    echo "shell exited (status $?) — respawning in 1 s"
+    sleep 1
+done

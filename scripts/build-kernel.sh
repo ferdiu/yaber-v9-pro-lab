@@ -64,6 +64,11 @@ cmd_prepare() {
         echo 'dtb-$(CONFIG_ARCH_S5) += yaber-pro-v9.dtb' >> arch/arm/boot/dts/Makefile
     cp "$DEFCONFIG" arch/arm/configs/
     make hispark_phoenix_standard_defconfig
+    # Lab config fixups the defconfig lacks. DEVTMPFS is not optional for
+    # us: without it /init cannot mount /dev, PID 1 inherits dead stdio
+    # and exits -> "Attempted to kill init" panic (experiment 026).
+    scripts/config --enable CONFIG_DEVTMPFS --enable CONFIG_DEVTMPFS_MOUNT
+    make olddefconfig
     cd - >/dev/null
 }
 
@@ -75,6 +80,7 @@ cmd_build() {
     make -j"$nproc_count" zImage dtbs 2>&1 | tee "../../$OUT/build.log"
     cp arch/arm/boot/zImage "../../$OUT/"
     cp arch/arm/boot/dts/hi3751v350*.dtb "../../$OUT/" 2>/dev/null || true
+    cp arch/arm/boot/dts/yaber-pro-v9.dtb "../../$OUT/"
     cp .config "../../$OUT/kernel.config"
     echo "artifacts in $OUT:"
     ls -la "../../$OUT"
