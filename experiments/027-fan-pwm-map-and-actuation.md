@@ -88,6 +88,51 @@ from the vendor driver binary rather than guessed.
 3. until (2) lands, the thermal loop has no trustworthy temperature input,
    so `BACKEND` stays `stub` and the fan stays at the bootloader's 570/1000.
 
+## Shutdown behaviour — the MCU owns the lamp, the fan and the rails
+
+`/bin/busybox poweroff -f` (no `shutdown`/`poweroff` symlinks exist in the
+initramfs, but the applets are compiled into busybox) worked at the SoC level:
+
+```
+[ 1366.352859] reboot: Power down
+======== [PARAM] ========
+SUSPENDTYPE: shutdown
+GPIO GROUP 0x0..0x4 disable
+====== [ARM power down] ======
+===== [waiting for powerkey] =====
+```
+
+PSCI `SYSTEM_OFF` is functional: the kernel told the companion MCU "shutdown",
+the MCU powered the ARM domain down and sat in standby until the power key.
+**But the lamp and the fan kept running.** The MCU (slave core) owns the light
+engine, the fan and the standby rails — `light on` is part of the MCU's own
+parameter dump — and only stock `hwsysmanager` sends the deeper "power
+everything off" request before the SoC dies.
+
+Consequences:
+
+- For lab sessions the practical shutdown is: physical switch / unplug, or
+  boot Android and power off from there. `poweroff -f` alone leaves the lamp
+  lit and the fan spinning, which also means the burn-in clock keeps running.
+- "Turn the lamp off from our Linux" is an MCU-IPC (mailbox) task, not a
+  register poke — a Phase 6 item, not a fanctl concern.
+
+### Bonus: the MCU log names the LSADC registers
+
+The same dump prints the ADC configuration the MCU programmed:
+
+```
+LSADC channel A enable / B,C,D disable
+LSADC GLITCHSAMPLE: 0x5      <-- matches our read of +0x04 = 0x5
+LSADC TIMESCAN: 0x258        <-- matches our read of +0x08 = 600
+lsadc:6bit,data_delta=8,enable deglitch,power down,continue scan
+```
+
+So `+0x04` = glitch sample and `+0x08` = time scan, channel **A** is the
+enabled one, and the block scans continuously once started. That is the
+corroboration the LSADC map derivation needed (tracked in the experiment-028
+notes).
+
 ## Safety notes
 
 - The lamp is lit by the bootloader for the whole session (exp 026
