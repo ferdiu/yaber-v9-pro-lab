@@ -186,6 +186,13 @@ pre-lamp requirement.
 - [ ] Light source, fan, thermal, keystone/autofocus drivers.
 - [ ] Audio, IR remote, AIC8800 Wi-Fi (firmware already archived).
 
+## Parked / deferred
+
+Deliberately parked, with enough context to resume cold:
+**[docs/DEFERRED.md](DEFERRED.md)** — UART standby wake key (remote power-on),
+turning the lamp off from Linux (MCU mailbox), the BL31 bootargs override, and
+the busybox devmem hex-address quirk.
+
 ## Won't-assume list (verified traps)
 
 - `fastboot` partition ≠ Android fastboot protocol.
