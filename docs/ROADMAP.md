@@ -153,9 +153,21 @@ pre-lamp requirement.
       embedded, wrapped in a 64-byte uImage header (no `mkimage` on the
       host), plus our `yaber-pro-v9.dtb` (root compatible must keep
       `"hisilicon,hi3751"`; needs slack for the 13 injected memreserves).
-- [ ] First custom-Linux boot attempt, loaded entirely into RAM over
-      UART/USB — never touches eMMC; stock Android must still boot after
-      unplugging.
+      **DONE 2026-12-12** (`scripts/mk-uimage.sh`,
+      `scripts/prepare-usb-custom-payload.sh`, tests).
+- [x] **First custom-Linux boot — 2026-12-12, experiment 026: Linux 5.10.79_s5
+      runs on the projector from RAM.** First attempt panicked at PID 1
+      (`CONFIG_DEVTMPFS` missing in the defconfig → no `/dev/console` → sh
+      exited); with devtmpfs enabled and `/init` hardened it reaches a shell.
+      Working under our kernel with **zero eMMC writes**: PL011 console,
+      4-CPU SMP, GICv3 + arch timer, eMMC (HS400, all 25 partitions
+      enumerated, nothing mounted), EHCI/OHCI USB host, Ethernet (port 0),
+      PMU. Also learned: BL31 overrides `chosen/bootargs` with the `bootargs`
+      partition contents. **G3 closed.**
+- [ ] Gate G4 for real: `fanctl` runs but `BACKEND=stub` (logs only; the fan
+      spins at U-Boot's own 570/1000). Validate the experiment-020 register
+      map read-only via `devmem` first, then actuate with explicit approval.
+- [ ] USB-storage rootfs / network / dropbear on top of the booted kernel.
 - [ ] If no USB boot: evaluate booting via recovery partition image swap
       (**write operation — requires explicit user approval and a tested
       restore procedure first**) or a chroot/proot Linux userspace under the
