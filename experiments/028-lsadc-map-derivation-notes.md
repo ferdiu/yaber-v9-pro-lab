@@ -350,3 +350,43 @@ is *not* touched by any of it (`+0x28`…: note "LSADC" ≠ the fan PWM at
   were invented: every claim above is tied to either an instruction
   address in `boot-kernel.bin`'s `hi_lsadc.ko` or a named constant in
   HiSilicon's own source in `raw/`.
+
+## 11. Read-only probe result (2026-12-12, live) — hi35xx result layout FALSIFIED
+
+Ran §8's probe on the device (session `uart-logs/uart-20261212-141338.log`,
+gitignored). Full block, zeros included:
+
+```
++0x00 0x000080FF   +0x04 0x00000005   +0x08 0x00000258   +0x0C 0xC20000FC
++0x10 0x00000000   +0x14 0x00000009   +0x18 0x00000000   +0x1C 0x00000000
++0x20 0x00000000   +0x24 0x00000000   +0x28 0x00000000   +0x2C 0x00000000
++0x30 0x00000000   +0x34 0x00000000   +0x38 0x00000000   +0x3C 0x00000000
+
++0x0C halves: low 0x00FC, high 0xC200; identical across four reads over ~3 s
+CRG probe    0xf8a20500 = 0x00000000
+```
+
+What it settles:
+
+- **`DATA0`/`DATA1` (`+0x2C`, `+0x30`) are zero.** Together with the next
+  point this falsifies the hi35xx result-register layout for our silicon —
+  it is not merely "nothing converted yet", because the only data-shaped
+  register behaves like a per-channel result word (below).
+- **`+0x0C = 0xC20000FC` correlates exactly with `INTR_STATUS = 9`**
+  (`0b1001` = channels 0 and 3): ch3 = `0xC2`, ch0 = `0xFC`, ch1/ch2 = 0.
+  Two values, two flagged channels. This corroborates the "packed
+  per-channel results at `+0x0C`" reading *and* experiment 020's
+  `sample_lsadc` finding, and argues the hi3751 LSADC is a **different
+  (older) IP** than the hi3516 one.
+- **The converter has never run in this boot:** `+0x00 = 0x80FF` keeps
+  bit 15 (analog reset) set, which is exactly why `+0x0C` is static.
+- **The gate read of 0 is meaningless**, exactly like `0xf8a2005c` reading
+  0 while PWM demonstrably works: the CRG offset used by the probe is
+  wrong. LSADC is clocked — we read back its documented reset value.
+
+Consequence: the remaining question is no longer "which map" but "what does
+`lsadc_get_value` extract from `+0x0C`" (byte per channel? which channel is
+the NTC?), and that is answerable **offline** from the vendor userspace
+tool plus `hi_lsadc.ko`. A CONFIG write (clearing bit 15) is the next
+on-device step, but it was declined for this session and is deliberately
+deferred until the offline reading is done.
