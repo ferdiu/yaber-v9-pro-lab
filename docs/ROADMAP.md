@@ -120,7 +120,19 @@ below except the last ones is achievable read-only.
       experiment 022: `usb`/`fatload`/`ext4load`/`bootatf32`/`tftpboot`
       present; no `bootcmd` in env — boot sequence is hardcoded.)
 - [ ] Confirm the recovery serial root shell (experiment 014 predicted
-      it; not yet exercised over UART).
+      it; not yet exercised over UART). **Still open, and it matters as a
+      safety net**: recovery is the only stock code path that can write eMMC
+      from removable media and it auto-starts adbd plus a root serial console
+      (userdebug build) — i.e. the escape hatch if a future G6 write goes
+      wrong. Two routes, neither exercised:
+      (a) **read-only via RAM boot** — `recovery.img` is a standard bootimg
+      whose *ramdisk* is appended inside the kernel image (exp 014), but our
+      `bootatf32` path takes no ramdisk argument, so this needs research into
+      whether BL31's parameter block accepts an initrd pointer;
+      (b) **the stock path** — a `misc` BCB / key combination, which would be
+      a device write and is therefore gated on explicit approval.
+      Do not mark this done by inference from exp 014: it was a static
+      analysis of the ramdisk, not an observed console.
 
 ## Phase 5 — USB boot feasibility (the goal)
 
@@ -136,7 +148,7 @@ pre-lamp requirement.
       (experiment 017): `kernel-dts/yaber-pro-v9.dts` builds to a
       verified `yaber-pro-v9.dtb` (all 17 bootloader carve-outs
       reserved, phoenix SoC nodes confirmed identical to our unit).
-      Steps 3-4 done 2026-12-06 (experiments 018-019): initramfs with fanctl daemon (stock ZYCustom thermal policy); USB stick payload assembled with embedded initramfs. **Phase 5a COMPLETE**; G4 prerequisite also done 2026-12-06 (experiment 020): hi_pwm/hi_lsadc register map reverse-engineered from the vendor kernel (PWM 0xf8b30000, LSADC 0xf8007000, encodings verified), fanctl devmem backend armed. Everything further is gated on G1 (UART, docs/UART-PREP.md).
+      Steps 3-4 done 2026-12-06 (experiments 018-019): initramfs with fanctl daemon (stock ZYCustom thermal policy); USB stick payload assembled with embedded initramfs. **Phase 5a COMPLETE**. ~~G4 prerequisite: exp 020's register map~~ — **superseded**: experiment 020's PWM map was wrong (wrong channel, no inversion, enable bit in the wrong register) and its "devmem backend armed" claim was false (hex addresses that busybox `devmem` rejects); the PWM map was re-derived and proved on silicon in experiment 027, and the LSADC half is still open (see G4 below).
 - [x] Determine whether U-Boot initializes USB storage pre-boot
       (`usb start` support in this build, from Phase 3/4 evidence).
       (2026-12-07, experiment 022: **yes** — `usb start`, `fatload`,
@@ -149,7 +161,7 @@ pre-lamp requirement.
       `bootatf32` itself adds the uImage-header skip (entry = addr+0x40,
       SPSR 0x1D3), confirmed by disassembly. exp 024's hang was purely the
       wrong addresses. **G2 and the RAM-handoff half of G3 cleared.**
-- [ ] Prepare the custom USB payload: 5.10 zImage with the initramfs
+- [x] Prepare the custom USB payload: 5.10 zImage with the initramfs
       embedded, wrapped in a 64-byte uImage header (no `mkimage` on the
       host), plus our `yaber-pro-v9.dtb` (root compatible must keep
       `"hisilicon,hi3751"`; needs slack for the 13 injected memreserves).
@@ -167,16 +179,23 @@ pre-lamp requirement.
 - [~] Gate G4 for real: **PWM actuation DONE 2026-12-12** (experiment 027:
       fan driven from our kernel with the corrected channel-2/inverted-duty
       map; root cause of the old map's failure found — wrong channel, wrong
-      enable bit, no inversion). Still open: **temperature sensing**. The
-      LSADC map was re-derived offline (experiment 028 notes): offsets, bit
-      fields, init order (stop → configure → start) and the clock gate are
-      proven against `hi_lsadc.ko` plus HiSilicon's own `adc_hi35xx` driver
-      vendored here, and it explains the boot fingerprint (`+0x00` = the IP's
-      CONFIG reset value `0x80FF`, analog in reset). Two questions remain and
-      both need one read-only probe: which channel carries the NTC (the MCU
-      log says A, experiment 020's constant says 1) and whether the result
-      word is the vendor driver's `+0x0C` or `DATA0/DATA1` at `+0x2C/+0x30`.
-      Until then `fanctl` stays `BACKEND=stub` (fan at U-Boot's 570/1000).
+      enable bit, no inversion). Still open: **temperature sensing**.
+      The LSADC derivation (experiment 028 notes) gives offsets, bit fields
+      and init order from our own `hi_lsadc.ko`, **corroborated** (not
+      proved) by HiSilicon's hi3516 `adc_hi35xx` driver vendored in `raw/` —
+      that driver is a different SoC family, so its `START`/`STOP` offsets
+      are not established for us. The read-only probe ran 2026-12-12
+      (028 §11) and **falsified the hi35xx result layout**: `DATA0/DATA1`
+      (`+0x2C`/`+0x30`) are empty while `+0x0C` holds two values matching
+      `INTR_STATUS` exactly (ch0 = `0xFC`, ch3 = `0xC2`), and `+0x00` keeps
+      bit 15 set (analog in reset) which is why nothing ever converts.
+      Remaining: (a) what `lsadc_get_value` extracts from `+0x0C`, (b) which
+      channel is the NTC (bit 0 = "channel A" vs exp 020's channel 1).
+      Next step is **offline** — disassemble the vendor `sample_lsadc` tool
+      and `lsadc_get_value` (experiment 029) — then a single approved
+      CONFIG write (clear bit 15) to watch `+0x0C` move. Until then `fanctl`
+      stays `BACKEND=stub` (fan at U-Boot's 570/1000) with
+      `LSADC_VERIFIED=0`.
 - [x] `fanctl`: corrected PWM constants + decimal addresses + inverted duty;
       **DONE 2026-12-12** with a `fanctl set <per-mille>` bench mode and
       stub-`devmem` tests (`scripts/tests/fanctl-test.sh`). The LSADC
@@ -199,9 +218,10 @@ pre-lamp requirement.
 ## Parked / deferred
 
 Deliberately parked, with provenance and resumption steps:
-**[docs/developer/deferred-tickets.md](developer/deferred-tickets.md)** — UART
-standby wake key (remote power-on), lamp/fan ownership by the standby MCU,
-the inert DT bootargs, and the busybox devmem hex-address quirk.
+**[docs/developer/deferred-tickets.md](developer/deferred-tickets.md)** —
+`BUG-1` inert DT bootargs, `DEBT-1` busybox devmem hex addresses,
+`DEC-1` UART standby wake key (remote power-on), `DEC-2` lamp/fan owned by
+the standby MCU, `DEC-3` LSADC open questions (channel + result word).
 
 ## Won't-assume list (verified traps)
 
@@ -209,5 +229,21 @@ the inert DT bootargs, and the busybox devmem hex-address quirk.
 - Vendor `su 0` ≠ unlocked bootloader.
 - `Boot Source Option` in the menu = HDMI/AV input selection, not a boot
   device menu.
+- **PSCI `SYSTEM_OFF` powers down the ARM domain only** — the lamp, the fan
+  and the standby rails belong to the companion MCU (`SUSPENDTYPE: shutdown`
+  → `[ARM power down]` → `[waiting for powerkey]`, lamp still lit). Lab
+  sessions end with the switch, an unplug, or a boot into Android.
+- **The lamp is lit by the bootloader, not by our kernel** — a driver-less
+  Linux does *not* leave the panel dark; every session is burn-in-limited
+  (UART-PREP §6).
+- **`chosen/bootargs` in our DTS is inert**: BL31 supplies the contents of
+  the `bootargs` partition, so `earlycon`/`keep_bootcon`/`loglevel` never
+  applied (BUG-1).
+- **`busybox devmem` rejects `0x`-prefixed high addresses** — pass decimal
+  (`$((0x...))`); a silently rejected address reads back as `0x00000000`
+  and looks like a hardware answer (DEBT-1).
 - The public `kolezka/NL5H00X` repo is a related platform, **not** this
   unit: different eMMC size and partition geometry — never run its scripts.
+- A driver for a *neighbouring* HiSilicon SoC is **corroboration, never
+  proof**: `adc_hi35xx` is a hi3516/hi3518 camera-SoC driver, not our
+  hi3751 one (experiment 028 caveat).
