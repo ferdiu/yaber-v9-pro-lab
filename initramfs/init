@@ -8,6 +8,25 @@
 # explicit step).
 
 export PATH=/sbin:/bin
+
+# Count the reserved-memory carve-outs that carry a no-map property. The
+# tiny busybox in this image has no `wc` (the 5.10 lab boot printed
+# "wc: not found", experiment 026), and `grep -c dir/*` output would need
+# line-splitting anyway, so this is plain shell over a glob.
+count_reserved() { # $1 = reserved-memory dir -> count on stdout
+    n=0
+    for d in "$1"/*/; do
+        [ -e "$d/no-map" ] && n=$((n + 1))
+    done
+    echo "$n"
+}
+
+# Sourcing hook for scripts/tests/init-rescount-test.sh: load the helper
+# without mounting anything or taking over PID 1.
+if [ "${LAB_INIT_SOURCE_ONLY:-0}" = 1 ]; then
+    return 0 2>/dev/null || exit 0
+fi
+
 mount -t proc proc /proc
 mount -t sysfs sys /sys
 mount -t devtmpfs dev /dev || \
@@ -27,7 +46,7 @@ echo "=== yaber-v9-pro-lab initramfs ==="
 uname -a
 echo "console: $([ -c /dev/console ] && echo /dev/console ok || echo MISSING)"
 echo "cmdline: $(cat /proc/cmdline)"
-echo "reserved regions: $(grep -c no-map /proc/device-tree/reserved-memory/* 2>/dev/null | wc -l) (expect >= 17)"
+echo "reserved regions: $(count_reserved "${DT_RESERVED:-/proc/device-tree/reserved-memory}") (expect >= 17)"
 
 # 1. Fan control first (gate G4). The daemon fails safe: on any error it
 #    leaves the fan at whatever the bootloader set (hardware default duty

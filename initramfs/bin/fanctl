@@ -6,31 +6,131 @@
 #   duty (per-mille)     :   375   475   575   775   975  1000
 #   warning 75000, emergency 80000 -> 100% + console alarm.
 # NTC (ZL103SAF): ln R = ln a + B/T, B=3345.646939, ln a=-8.964791936
-#   LSADC channel 1, Vref=3.3 V, divider R=4.7 kOhm.
+#   LSADC channel TBD, Vref=3.3 V, divider R=4.7 kOhm.
 #
 # Backends (selected in /etc/fanregs.conf, default "stub"):
 #   stub   — logs decisions, drives nothing (safe default pre-G4)
-#   devmem — pokes registers via busybox devmem using addresses in
-#            /etc/fanregs.conf (PWM_*/LSADC_*), filled after the
-#            hwsysmanager reverse-engineering step (gate G4)
+#   devmem — pokes the fan PWM duty register via busybox devmem using the
+#            addresses in /etc/fanregs.conf. Verified on silicon
+#            (experiment 027); the LSADC half is still unverified and is
+#            therefore gated (LSADC_VERIFIED=0) — see 028 notes.
 #   sysfs  — uses /sys/class/pwm + /sys/class/hwmon if a future kernel
 #            port exposes them
 #
-# The lamp is NEVER touched by this daemon.
+# The lamp is NEVER touched by this daemon. The only hardware we write is
+# the fan's PWM duty register (channel 2), and only in devmem mode.
+#
+# Usage:
+#   fanctl daemon              thermal loop (backends per fanregs.conf)
+#   fanctl temp                print the current temperature (milli-°C)
+#   fanctl duty <milli-C>      print the duty the policy would apply
+#   fanctl set <per-mille>     one-shot bench mode: program that duty once
+#                              and print the register value read back, so
+#                              a human can verify the result by ear
+#
+# Test hook: FANCTL_SOURCE_ONLY=1 sources the helpers without running the
+# command dispatcher; FANCTL_CONF overrides /etc/fanregs.conf.
 
-CONF=/etc/fanregs.conf
+CONF=${FANCTL_CONF:-/etc/fanregs.conf}
 BACKEND=stub
 [ -f "$CONF" ] && . "$CONF"
 
-log() { echo "[fanctl] $*"; }
+# Diagnostics go to stderr: read_temp_mc's stdout is captured with $(...) by
+# the thermal loop, so anything logged there would be parsed as a temperature.
+log() { echo "[fanctl] $*" >&2; }
 
+# --- fan PWM (verified map, experiment 027) -----------------------------
+# The register stores the INVERTED high time: count = (full-1) - full*duty.
+# Duty 1000 would give count 0, which is (0 << 4) | 1 = 1, a degenerate
+# always-high value — hence the clamp to PWM_DUTY_MAX_PERMILLE (999).
+pwm_clamp_duty() {  # per-mille -> clamped per-mille; digits only, else fail
+    d=$1
+    case "$d" in
+    ''|*[!0-9]*) return 1 ;;
+    esac
+    [ "$d" -gt "$PWM_DUTY_MAX_PERMILLE" ] && d=$PWM_DUTY_MAX_PERMILLE
+    echo "$d"
+}
+
+pwm_duty_count() {  # clamped per-mille -> inverted tick count on stdout
+    d=$(pwm_clamp_duty "$1") || return 1
+    echo $(( (PWM_FULL_SCALE - 1) - PWM_FULL_SCALE * d / 1000 ))
+}
+
+pwm_duty_reg() {    # inverted tick count -> DUTY register value on stdout
+    count=$1
+    echo $(( (count << 4) | PWM_DUTY_ENABLE_BIT ))
+}
+
+pwm_period_reg() {  # 36 kHz period register value on stdout (no enable bit)
+    echo $(( (PWM_FULL_SCALE - 1) << 4 ))
+}
+
+# busybox devmem rejects "0x"-prefixed addresses, so every call below is
+# given a decimal number computed by the shell from the hex in the conf.
+reg_read() {        # register (hex constant) -> devmem read, decimal addr
+    devmem $(( $1 )) 32 2>/dev/null
+}
+
+apply_duty() { # per-mille duty, 36 kHz PWM. Non-zero exit on any failure.
+    duty=$(pwm_clamp_duty "${1:-0}") || {
+        log "ERROR: bad duty argument '${1:-}'"
+        return 1
+    }
+    count=$(pwm_duty_count "$duty")
+    duty_val=$(pwm_duty_reg "$count")
+    period_val=$(pwm_period_reg)
+    case "$BACKEND" in
+    devmem)
+        # PERIOD first: it holds no enable bit, so this can never arm the
+        # fan, and it is already the bootloader's value at 36 kHz. DUTY
+        # second: that is where bit0 (enable) lives.
+        devmem $((PWM_CH2_PERIOD_REG)) 32 "$period_val" || {
+            log "ERROR: devmem write failed at 0x$(printf %x "$PWM_CH2_PERIOD_REG") — register left alone"
+            return 1
+        }
+        devmem $((PWM_CH2_DUTY_REG)) 32 "$duty_val" || {
+            log "ERROR: devmem write failed at 0x$(printf %x "$PWM_CH2_DUTY_REG") — register left alone"
+            return 1
+        } ;;
+    sysfs)
+        chip=/sys/class/pwm/pwmchip0
+        [ -d "$chip/pwm0" ] || { echo 0 > "$chip/export" 2>/dev/null; }
+        echo 27778 > "$chip/pwm0/period" 2>/dev/null
+        echo $((27778 * duty / 1000)) > "$chip/pwm0/duty_cycle" 2>/dev/null
+        echo 1 > "$chip/pwm0/enable" 2>/dev/null ;;
+    *) : ;;  # stub: no-op
+    esac
+}
+
+# --- LSADC (temperature): map NOT verified — gated on purpose ------------
+# Experiment 027 showed the block sitting at its CONFIG reset value with no
+# channel enabled, so a temperature read requires writing the vendor init
+# sequence, and the map for that is still being derived (028 notes). Two
+# questions are open: which channel carries the NTC, and where the hi3751
+# result word lives. Until those are settled on silicon, programming the
+# block would be guesswork, so this path refuses to run instead.
 lsadc_init_done=0
-lsadc_init() {  # vendor init order (exp 020): timing, start, config, enable
-    devmem "$LSADC_TIMING1_REG" 32 0          || return 1
-    devmem "$LSADC_TIMING2_REG" 32 "$LSADC_TIMING2_VAL" || return 1
-    devmem "$LSADC_START_REG"   32 1          || return 1
-    devmem "$LSADC_CONFIG_REG"  32 "$LSADC_CONFIG_VAL"  || return 1
-    devmem "$LSADC_ENABLE_REG"  32 1          || return 1
+lsadc_warned=0
+lsadc_init() {
+    if [ "${LSADC_VERIFIED:-0}" != 1 ]; then
+        if [ "$lsadc_warned" = 0 ]; then
+            log "LSADC map unverified (LSADC_VERIFIED!=1 in $CONF) — not programming it"
+            lsadc_warned=1
+        fi
+        return 1
+    fi
+    if [ -z "${LSADC_CONFIG_VAL:-}" ]; then
+        log "ERROR: LSADC_VERIFIED=1 but LSADC_CONFIG_VAL is unset in $CONF"
+        return 1
+    fi
+    # Vendor order (disassembled from hi_lsadc.ko, 028 notes): stop, then
+    # configure, then start. +0x20 STOP, +0x1C START, CONFIG/GLITCH/TIMESCAN.
+    devmem $((LSADC_STOP_REG))     32 1                    || return 1
+    devmem $((LSADC_GLITCH_REG))   32 "${LSADC_GLITCH_VAL:-5}"     || return 1
+    devmem $((LSADC_TIMESCAN_REG)) 32 "${LSADC_TIMESCAN_VAL:-600}" || return 1
+    devmem $((LSADC_CONFIG_REG))   32 "$LSADC_CONFIG_VAL"  || return 1
+    devmem $((LSADC_START_REG))    32 1                    || return 1
     lsadc_init_done=1
     log "lsadc initialised (config=$(printf 0x%x "$LSADC_CONFIG_VAL"))"
 }
@@ -39,7 +139,7 @@ read_temp_mc() {  # returns milli-°C on stdout, or empty on failure
     case "$BACKEND" in
     devmem)
         [ "$lsadc_init_done" = 1 ] || lsadc_init || return 1
-        raw=$(devmem "$LSADC_DATA_REG" 32 2>/dev/null) || return 1
+        raw=$(reg_read "$LSADC_DATA_REG") || return 1
         awk -v raw="$raw" -v vmax="${LSADC_MAX:-1023}" '
         BEGIN{
             v  = raw/vmax*3.3;                 # LSADC voltage
@@ -69,42 +169,66 @@ duty_for_temp() { # temp_mc -> per-mille duty (STANDARD policy)
     }'
 }
 
-apply_duty() { # per-mille duty, 36 kHz PWM
+# Bench mode: program one duty and read the register back so the operator
+# can confirm by ear (this is what was done by hand in experiment 027).
+cmd_set() {
     case "$BACKEND" in
     devmem)
-        # vendor encoding (exp 020): 54 MHz clock; period_count=1500 @36 kHz
-        # DUTY reg = (1500*duty/1000)<<4 ; PERIOD reg = (1500-1)<<4 | enable
-        # DUTY first so the fan never runs enabled with a stale 0 duty.
-        devmem "$PWM_DUTY_REG"   32 $(( (1500 * $1 / 1000) << 4 )) || return 1
-        devmem "$PWM_PERIOD_REG" 32 "$PWM_PERIOD_36K" ;;
-    sysfs)
-        local chip=/sys/class/pwm/pwmchip0
-        [ -d "$chip/pwm0" ] || { echo 0 > "$chip/export" 2>/dev/null; }
-        echo 27778 > "$chip/pwm0/period" 2>/dev/null
-        echo $((27778 * $1 / 1000)) > "$chip/pwm0/duty_cycle" 2>/dev/null
-        echo 1 > "$chip/pwm0/enable" 2>/dev/null ;;
-    *) : ;;  # stub: no-op
+        command -v devmem >/dev/null 2>&1 || {
+            log "ERROR: no devmem applet — cannot drive the fan"
+            return 2
+        } ;;
+    stub) log "stub: nothing written (BACKEND=stub)" ;;
     esac
+    duty=$(pwm_clamp_duty "${1:-}") || {
+        log "ERROR: usage: fanctl set <per-mille>"
+        return 2
+    }
+    count=$(pwm_duty_count "$duty")
+    reg=$(pwm_duty_reg "$count")
+    apply_duty "$duty" || return 1
+    log "set: duty=${duty}/1000 count=${count} reg=0x$(printf %x "$reg") (${reg})"
+    case "$BACKEND" in
+    devmem)
+        rb=$(reg_read "$PWM_CH2_DUTY_REG") || {
+            log "ERROR: devmem read-back failed"
+            return 1
+        }
+        # Read-back goes to stdout: it is the tool's result, not a log line.
+        echo "read back 0x$(printf %x "$PWM_CH2_DUTY_REG") = ${rb}" ;;
+    esac
+    return 0
 }
+
+# Sourcing hook for scripts/tests/*: load the helpers, skip the dispatcher.
+if [ "${FANCTL_SOURCE_ONLY:-0}" = 1 ]; then
+    return 0 2>/dev/null || exit 0
+fi
 
 case "${1:-}" in
 daemon)
     log "starting (backend=$BACKEND)"
+    loops=0
     while :; do
         t=$(read_temp_mc)
         if [ -z "$t" ]; then
             log "ERROR: temperature read failed — forcing 100%"
-            apply_duty 1000
+            apply_duty 1000 || log "ERROR: apply failed; fan keeps its current duty"
         else
             d=$(duty_for_temp "$t")
             [ "$t" -ge 80000 ] && log "EMERGENCY: ${t} mC — full speed"
             [ "$t" -ge 75000 ] && log "WARNING: ${t} mC"
-            apply_duty "$d"
+            apply_duty "$d" || log "ERROR: apply failed; fan keeps its current duty"
             [ "$BACKEND" = stub ] && log "stub: temp=${t}mC duty=${d}/1000"
         fi
-        sleep 5
+        # A failing devmem must never end the loop: the daemon is the only
+        # thing between the SoC and a stalled fan.
+        loops=$((loops + 1))
+        [ "${FANCTL_MAX_LOOPS:-0}" -gt 0 ] && [ "$loops" -ge "$FANCTL_MAX_LOOPS" ] && exit 0
+        sleep "${FANCTL_LOOP_SLEEP:-5}"
     done ;;
 temp) read_temp_mc; echo ;;
 duty) duty_for_temp "${2:-25000}" ;;
-*) echo "usage: fanctl {daemon|temp|duty <milli-C>}" ;;
+set) cmd_set "${2:-}" ;;
+*) echo "usage: fanctl {daemon|temp|duty <milli-C>|set <per-mille>}" ;;
 esac

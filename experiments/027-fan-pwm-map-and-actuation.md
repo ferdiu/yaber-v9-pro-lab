@@ -77,9 +77,19 @@ its layout only partly matches experiment 020. Obtaining a temperature
 requires writing the vendor init sequence, and the map must be re-derived
 from the vendor driver binary rather than guessed.
 
+> **Refined 2026-12-12 (experiment 028 notes):** the map is now derived
+> from `hi_lsadc.ko` plus HiSilicon's own `adc_hi35xx` driver in `raw/`.
+> `+0x00 = 0x80FF` is the IP's documented CONFIG reset value (bit 15 = the
+> analog circuit held in reset, which is *why* there is no conversion), the
+> block is STOP (`+0x20`) → configure → START (`+0x1C`), `+0x04`/`+0x08` are
+> GLITCHSAMPLE/TIMESCAN as written by the companion MCU, and `+0x14 = 9` is
+> the interrupt status of channels 0 and 3. Two questions — the NTC's
+> channel and the result-word offset — are still open; see that file.
+
 ## Consequence for fanctl
 
-`fanctl` still needs, in this order:
+`fanctl` needs, in this order (**item 1 done 2026-12-12**, see
+`experiments/028-lsadc-map-derivation-notes.md`):
 
 1. corrected PWM constants + **decimal** addresses + inverted-duty formula
    (its current code uses hex addresses, which busybox devmem rejects, and
