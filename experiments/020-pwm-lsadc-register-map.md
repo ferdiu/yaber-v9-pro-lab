@@ -1,5 +1,15 @@
 # 020 — PWM/LSADC register map reverse-engineered (G4 prerequisite)
 
+> **Correction (2026-12-12, experiment 027) — the PWM half of this map is
+> WRONG in three ways, proven read-only on silicon and then by actuation:**
+> the fan is **channel 2** (`base + 2*0x20` = `0xf8b30040`), the enable bit
+> lives in the **duty** register (`+0x04` bit 0) not the period register, and
+> the duty is stored **inverted** (`count = 1499 - 1500*duty/1000`). The
+> LSADC half is unverified and its observed layout only partly matches
+> (`+0x08` = 600 confirmed; `+0x00`/`+0x0C` do not), and the block is
+> uninitialised at boot (`+0x1C`/`+0x20` = 0). Do not arm the `devmem`
+> backend from this document — use experiment 027.
+
 **Date:** 2026-12-06 · **Device writes: none** (see mknod note below)
 
 ## Why this step, in this order

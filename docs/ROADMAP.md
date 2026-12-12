@@ -164,9 +164,15 @@ pre-lamp requirement.
       enumerated, nothing mounted), EHCI/OHCI USB host, Ethernet (port 0),
       PMU. Also learned: BL31 overrides `chosen/bootargs` with the `bootargs`
       partition contents. **G3 closed.**
-- [ ] Gate G4 for real: `fanctl` runs but `BACKEND=stub` (logs only; the fan
-      spins at U-Boot's own 570/1000). Validate the experiment-020 register
-      map read-only via `devmem` first, then actuate with explicit approval.
+- [~] Gate G4 for real: **PWM actuation DONE 2026-12-12** (experiment 027:
+      fan driven from our kernel with the corrected channel-2/inverted-duty
+      map; root cause of the old map's failure found — wrong channel, wrong
+      enable bit, no inversion). Still open: **temperature sensing** — the
+      LSADC block is uninitialised at boot (`+0x1C`/`+0x20` = 0) and its map
+      must be re-derived from the vendor driver, so `fanctl` stays
+      `BACKEND=stub` (fan at U-Boot's 570/1000) until then.
+- [ ] `fanctl`: corrected PWM constants + decimal addresses + inverted duty;
+      re-derive and implement the LSADC init/read sequence.
 - [ ] USB-storage rootfs / network / dropbear on top of the booted kernel.
 - [ ] If no USB boot: evaluate booting via recovery partition image swap
       (**write operation — requires explicit user approval and a tested
